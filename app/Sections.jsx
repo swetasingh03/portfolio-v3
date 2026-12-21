@@ -1,4 +1,7 @@
 const services=[
+ ['Android & iOS apps','Discuss cross-platform mobile applications, account flows, notifications and backend integration. Delivery approach is agreed during scoping.'],
+ ['CRM & admin panels','Custom lead pipelines, customer records, role-based access, reporting and operational dashboards.'],
+ ['End-to-end product delivery','Requirements, architecture, frontend, backend, database, testing, deployment and ongoing support.'],
  ['Websites & storefronts','Responsive Next.js sites, product catalogues and shopping experiences that work on mobile and desktop.'],
  ['Custom applications','From a first release to a new dashboard, I build screens and account permissions around each user’s tasks.'],
  ['Backend & databases','REST APIs and data models for search, reporting and everyday operations using Node.js, Express and SQL or MongoDB.'],
@@ -18,7 +21,7 @@ return <>
 <article><span className="tag">Professional experience</span>
 <h3>Isynbus Technologies</h3><b>MERN Stack Developer · From July 2024</b><p>React and Next.js applications, payment webhooks, third-party services and data workflows with Prisma and Sequelize.</p>
 <h3>Virtuzo Infosystems</h3><b>Software Development Engineer · 2022–2024</b><p>Search-friendly Next.js websites, page performance, REST APIs and MySQL stored procedures.</p></article></section>
-<section id="process"><h2>How we’ll work<i>.</i></h2><div className="steps">{[
+<section id="technologies"><h2>Technology stack<i>.</i></h2><div className="cards">{[["Frontend","React, Next.js, JavaScript, HTML, CSS"],["Backend","Node.js, Express, REST APIs, JWT"],["Databases","MySQL, PostgreSQL, MongoDB, Prisma, Sequelize"],["Integrations","AWS S3, Stripe, MLS APIs"],["Delivery","GitHub, Vercel, responsive testing"]].map(([a,b])=><article key={a}><h3>{a}</h3><p>{b}</p></article>)}</div></section><section id="process"><h2>How we’ll work<i>.</i></h2><div className="steps">{[
 ['Scope','We review your goals, users and codebase, then agree on deliverables, timing and cost.'],
 ['Plan','We map key screens, integrations and milestones so you know what to review first.'],
 ['Build','I share working features for feedback and test key flows across screen sizes.'],
