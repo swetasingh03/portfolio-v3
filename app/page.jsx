@@ -1,97 +1,23 @@
 import {Header,Contact} from './Client'
 import {Services,More} from './Sections'
-import Artwork from './Artwork'
-const urls = ["https://www.beseinsports.com/","https://zien.ai/","https://www.answerandwin.co.uk/","https://sherpasports.ai/","https://strategicsoftflow.com/","https://justhung.com/timecapsule/bluerain/","https://viddhyaa.codesmile.in/","https://bunchy.io/login","https://fastprinter.codesmile.in/products/?id=prod_1788256807425"]
+import {ProjectPreview,HeroShowcase,MobileStudio,Blogs} from './Showcase'
 const works=[
-['Answer & Win','Online competitions','Participants enter paid quizzes through authenticated sessions. The entry flow validates the payment before confirming participation.'],
-['Sherpa Sports','Sports','A sports web project focused on the online experience for athletes.'],
-['Strategic Soft-Flow','E-commerce','An online storefront where shoppers explore products and browse the retail catalogue.'],
-['Just Hung','Art marketplace','Collectors can discover paintings, view individual works and purchase art online.'],
-['Viddhyaa','Education','An online tutoring platform for students and teachers.'],
-['Bunchy','Community','A social app where people connect through hobbies and shared interests.'],
-['FastPrinter','Print commerce','A library-style catalogue brings banners, books and posters into a single print shop.']];
-
+{ name:'Besein Sports', type:'Sports technology · AI', url:'https://www.beseinsports.com/', theme:'sports', desc:'A talent discovery platform connecting football players, scouts and clubs. Players showcase their abilities through match videos, while recruiters use dedicated search and review workflows to discover talent.', features:['Role-based dashboards for players, scouts and clubs','Video uploads to AWS S3 and AI-assisted skill insights','Authenticated access and Stripe subscription flows'], outcome:'One connected experience for player visibility and recruitment.' },
+{ name:'Zien', type:'Real estate · Data platforms', url:'https://zien.ai/', theme:'property', desc:'A property discovery experience combining interactive maps and live MLS listings. Buyers explore relevant properties and agents use analytics to understand activity.', features:['Interactive map search with property filters','Live listing synchronization and lazy loading','Agent-facing analytics and activity views'], outcome:'A searchable, data-rich property experience.' },
+{ name:'Answer & Win', type:'Online competition', url:'https://www.answerandwin.co.uk/', theme:'quiz', desc:'An online quiz competition platform with secure participant access and a paid entry journey, where transactions are validated before participation.', features:['Payment-based competition entry','Secure participant sessions','Transaction checks across the entry flow'], outcome:'A consistent journey from entry to participation.' },
+{ name:'Sherpa Sports', type:'Sports technology', url:'https://sherpasports.ai/', theme:'fitness', desc:'A sports-oriented digital product focused on the web experience for athletes and the wider sports industry.', features:['Athlete-focused web experience','Sports product presentation'], outcome:'A digital experience tailored to the sports domain.' },
+{ name:'Strategic Soft-Flow', type:'E-commerce', url:'https://strategicsoftflow.com/', theme:'shop', desc:'An e-commerce storefront designed around the shopping journey, from discovering products through browsing a retail catalogue.', features:['Online retail storefront','Product browsing and discovery'], outcome:'An accessible digital catalogue and shopping experience.' },
+{ name:'Just Hung', type:'Art marketplace', url:'https://justhung.com/timecapsule/bluerain/', theme:'art', desc:'An online art shopping experience where buyers and collectors can discover paintings, explore individual works and purchase artwork.', features:['Painting discovery and presentation','Online purchasing experience'], outcome:'A gallery-inspired experience for art buyers.' },
+{ name:'Viddhyaa', type:'Education', url:'https://viddhyaa.codesmile.in/', theme:'learn', desc:'A tutor and learning platform focused on digital experiences for students and teachers.', features:['Student and tutor-focused workflows','Online learning platform'], outcome:'A digital environment for education and tutoring.' },
+{ name:'Bunchy', type:'Community', url:'https://bunchy.io/login', theme:'social', desc:'A hobby-focused community application that brings people together around shared interests and social experiences.', features:['Interest-based community experience','Social application around shared hobbies'], outcome:'A discovery and connection experience for members.' },
+{ name:'FastPrinter', type:'Print commerce', url:'https://fastprinter.codesmile.in/products/?id=prod_1788256807425', theme:'print', desc:'An online print-shopping application with a library-style catalogue for banners, books and posters.', features:['Browse a range of print products','Library-style catalogue and online shopping'], outcome:'A straightforward way to explore and shop print products.' }
+]
 export default function Portfolio(){
- return (<><Header/><main>
-<div className="hero">
-<Artwork/>
-<article>
-<small>Available for freelance projects</small>
-<h1>Full-stack<br/>development<i>.</i>
-</h1>
-<em>For startups and agencies.</em>
-<p>I’m Sweta Singh, an independent developer with five years of experience building websites, dashboards and web applications with React, Next.js and Node.js.</p>
-<a className="btn" href="#work">Explore work ↓</a>
-<a className="link" href="#contact">Get a quote ↗</a>
-</article>
-</div>
-<Services/><section id="work">
-<div className="row">
-<h2>Selected work<i>.</i>
-</h2>
-<span className="tag">09 projects</span>
-</div>
-<div className="grid">
-<article>
-<div className="cover">
-<svg viewBox="0 0 600 308" aria-hidden="true">
-<g stroke="currentColor" fill="none" transform="translate(294 -60) rotate(27)" strokeWidth="2">
-<path d="M0 0H360V500H0ZM0 250H360M90 0V90H270V0M140 0V35H220V0"/>
-<circle cx="180" cy="250" r="55"/>
-<path strokeDasharray="7 7" d="M40 330Q90 120 185 60"/>
-<circle cx="40" cy="330" r="10" fill="currentColor"/>
-<circle cx="185" cy="60" r="9" fill="white"/>
-</g>
-<text x="26" y="265" fill="currentColor" fontFamily="Arial" fontWeight="bold" fontStyle="italic" fontSize="74">BESEIN</text>
-</svg>
-</div>
-<h3><a href={urls[0]} target="_blank" rel="noopener noreferrer">Besein Sports ↗</a></h3>
-<span className="tag">Sports / AI</span>
-<p>Players upload match footage. Scouts and clubs can review talent through dedicated dashboards with AI-assisted insights.</p>
-<details>
-<summary>Engineering details</summary>
-<p>Next.js, Node.js and Express power the platform. JWT protects access by role, AWS S3 stores player videos and Stripe manages subscriptions.</p>
-</details>
-</article>
-<article>
-<div className="cover map">
-<svg viewBox="0 0 600 308" aria-hidden="true">
-<defs>
-<pattern id="roads" width="100" height="65" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
-<path d="M0 0H100V65H0ZM25 0V65M0 35H100" stroke="white" strokeWidth="4" fill="none"/>
-</pattern>
-</defs>
-<path fill="url(#roads)" d="M0 0H600V308H0Z"/>
-<path d="M90 -10Q400 150 270 340" fill="none" stroke="#98b3fc" strokeWidth="30"/>
-<g fill="currentColor">
-<path d="M448 204Q330 84 448 65Q566 84 448 204"/>
-<text x="25" y="263" fontFamily="Georgia" fontSize="119">Zien</text>
-</g>
-<circle cx="448" cy="119" r="21" fill="white"/>
-</svg>
-</div>
-<h3><a href={urls[1]} target="_blank" rel="noopener noreferrer">Zien ↗</a></h3>
-<span className="tag">Real estate / Search</span>
-<p>Homebuyers filter live MLS listings on an interactive map. Agents track activity from a separate analytics dashboard.</p>
-<details>
-<summary>Engineering details</summary>
-<p>Listing synchronization keeps property data current. Lazy loading lets people explore results without loading the entire catalogue at once.</p>
-</details>
-</article>
-</div>
-<div>{works.map(([name,type,description],index)=>(
- <details key={name}>
-<summary>
-<span className="tag">0{index+3}</span>{name}<span>{type}</span>
-</summary>
-<p>{description}</p><a href={urls[index+2]} target="_blank" rel="noopener noreferrer">View project ↗</a>
-</details>
-))}</div>
-</section><More/><Contact/></main>
-<footer>
-<b>Sweta Singh · Noida, India</b>
-<a href="https://www.linkedin.com/in/sweta-singh-0b91781bb/">LinkedIn ↗</a>
-<a href="https://github.com/swetasingh03">GitHub ↗</a>
-<a href="#">Back to top ↑</a>
-</footer></>)
+ return <><Header/><main>
+ <div className="hero">
+ <article><small>Available for freelance projects</small><h1>Digital products.<br/>Built end to end<i>.</i></h1><em>From idea to launch.</em><p>I’m Sweta Singh, a full-stack developer with five years of experience. I help founders, companies and agencies build websites, custom applications, dashboards and connected mobile experiences.</p><a className="btn" href="#contact">Discuss your project ↗</a><a className="link" href="#work">Explore work ↓</a></article>
+ <HeroShowcase works={works}/></div>
+ <Services/><section id="work"><div className="row"><h2>Selected work<i>.</i></h2><a className="link" href="#contact">Build something together ↗</a></div><p className="section-intro">Explore projects from my professional experience across sports, real estate, commerce, education and community platforms.</p>
+ <div className="case-list">{works.map((work)=><article className="case-study" key={work.name}><ProjectPreview work={work}/><div className="case-info"><span className="tag">{work.type}</span><h3>{work.name}</h3><p>{work.desc}</p><ul>{work.features.map(f=><li key={f}>{f}</li>)}</ul><p className="outcome">{work.outcome}</p><a className="case-link" href={work.url} target="_blank" rel="noopener noreferrer">Visit project ↗</a></div></article>)}</div></section>
+ <MobileStudio/><More/><Blogs/><Contact/></main><footer><b>Sweta Singh · India</b><a href="https://www.linkedin.com/in/sweta-singh-0b91781bb/">LinkedIn ↗</a><a href="https://github.com/swetasingh03">GitHub ↗</a><a href="#">Back to top ↑</a></footer></>
 }

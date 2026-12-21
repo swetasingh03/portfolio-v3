@@ -33,3 +33,4 @@ return <>
 ['Do you work with remote teams?','Yes. I’m based in India and work remotely. We can agree on meeting times and use written updates between reviews.'],
 ['Can I hire you for a small task?','Yes. A bug fix, a single API integration or a dashboard update can be scoped separately.']
 ].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</article></section></>}
+

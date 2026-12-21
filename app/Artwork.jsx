@@ -19,3 +19,4 @@ ctx.stroke()}
  },[])
  return <canvas ref={ref} aria-hidden="true" width="1300" height="1120"/>
 }
+
