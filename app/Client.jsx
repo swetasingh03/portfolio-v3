@@ -5,7 +5,7 @@ export function Header(){
  const [open,set]=useState(false)
  return <header onKeyDown={e=>{if(e.key==='Escape')set(false)}}>
  <a href="#" onClick={()=>set(false)}><strong>Sweta Singh<i>.</i></strong></a>
- <nav id="navigation" className={open?'show':''}>{['Services','Work','About','Technologies','Process','Blogs','Contact'].map(n=><a key={n} href={'#'+n.toLowerCase()} onClick={()=>set(false)}>{n}</a>)}</nav>
+ <nav id="navigation" className={open?'show':''}>{['Services','Work','About','Solutions','Process','Blogs','Contact'].map(n=><a key={n} href={'#'+(n==='Solutions'?'technologies':n.toLowerCase())} onClick={()=>set(false)}>{n}</a>)}</nav>
  <a className="btn" href="#contact" onClick={()=>set(false)}>Start a project ↗</a>
  <button className="menu" aria-controls="navigation" aria-expanded={open} onClick={()=>set(!open)}>{open?'Close ×':'Menu ☰'}</button></header>
 }
