@@ -64,4 +64,32 @@ header{height:72px}
 }
 
 
-.hero svg{display:none}
+.hero svg{display:none}html{scroll-padding-top:84px}
+header{position:sticky;top:0;background:#f9f9f5;z-index:5;height:78px}
+button{cursor:pointer;border:0}.menu{display:none}
+h1{font-size:clamp(55px,7.2vw,98px);line-height:.97}
+.hero em{font-size:clamp(28px,3.5vw,50px)}
+.hero{padding:84px 0}
+.cards,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.cards article{padding:30px;border:1px solid #dddcd6;border-radius:18px;background:#fff}
+.cards article:first-child{background:#263dd6;color:white}
+.cards article:first-child :is(p,.tag){color:#eef1ff}
+.cards p,.steps p{font-size:16px;margin:10px 0}
+.steps{grid-template-columns:repeat(4,1fr);gap:25px}
+.steps article{padding-top:20px;border-top:2px solid var(--b)}
+#about h2,#contact h2{margin:22px 0}
+#about b{font-size:14px}
+#faq summary{font-size:20px;letter-spacing:-.5px}
+#contact{background:#14162a;color:white;padding:6%;border-radius:26px;margin-bottom:60px}
+#contact em{color:#b2bcff;font-size:inherit}
+#contact p{color:#d7d8e3}
+#contact a{color:white;font-size:clamp(16px,1.7vw,24px);letter-spacing:-.02em;border-width:1px;overflow-wrap:anywhere}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;font-size:14px;min-width:0}
+input,textarea,select{font:16px Arial;display:block;width:100%;margin-top:8px;background:#262a43;color:white;border:1px solid #5e6173;padding:14px;border-radius:10px}
+::placeholder{color:#bbbfd3}
+textarea{resize:vertical}.wide{grid-column:1/-1}
+form div{color:#d7d8e3}form button:hover{outline:1px solid white}
+@media(max-width:1020px){.cards,.steps{grid-template-columns:1fr 1fr}nav{gap:16px}#contact{grid-template-columns:100%}}
+@media(max-width:900px){header{gap:12px}header .btn{margin-left:auto;font-size:13px;padding:10px 12px}nav{display:none}nav.show{position:absolute;top:100%;left:0;right:0;display:flex;align-items:stretch;flex-direction:column;background:#f9f9f5;padding:20px;border-bottom:2px solid var(--b)}.menu{display:block;background:none;padding:10px 0;font-weight:bold;color:inherit}}
+@media(max-width:760px){h1{font-size:14vw}.hero{padding:45px 0 10px}.hero em{font-size:7.8vw}.cards,.steps,form{grid-template-columns:1fr}.cards article{padding:22px}header strong{font-size:18px}.row .link{margin:0}.skills>*{min-width:0}#contact{padding:28px 6%}}
+@media(max-width:400px){header{width:94%;gap:5px}header .btn{font-size:11px;padding:9px}header strong{font-size:16px}}

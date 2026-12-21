@@ -1,3 +1,5 @@
+import {Header,Contact} from './Client'
+import {Services,More} from './Sections'
 import Artwork from './Artwork'
 const urls = ["https://www.beseinsports.com/","https://zien.ai/","https://www.answerandwin.co.uk/","https://sherpasports.ai/","https://strategicsoftflow.com/","https://justhung.com/timecapsule/bluerain/","https://viddhyaa.codesmile.in/","https://bunchy.io/login","https://fastprinter.codesmile.in/products/?id=prod_1788256807425"]
 const works=[
@@ -10,32 +12,20 @@ const works=[
 ['FastPrinter','Print commerce','A library-style catalogue brings banners, books and posters into a single print shop.']];
 
 export default function Portfolio(){
- return (<><header>
-<a href="#">
-<strong>Sweta Singh<i>.</i>
-</strong>
-</a>
-<nav>
-<a href="#work">Work</a>
-<a href="#services">Services</a>
-<a href="https://github.com/swetasingh03">GitHub ↗</a>
-</nav>
-<a className="btn" href="#contact">Let’s talk ↗</a>
-</header>
-<main>
+ return (<><Header/><main>
 <div className="hero">
 <Artwork/>
 <article>
 <small>Available for freelance projects</small>
-<h1>Sweta Singh<i>.</i>
+<h1>Full-stack<br/>development<i>.</i>
 </h1>
-<em>Full Stack Developer</em>
-<p>I’ve spent five years building web applications, from football scouting dashboards to map-based property search. I work across React, Next.js, Node.js and databases.</p>
+<em>For startups and agencies.</em>
+<p>I’m Sweta Singh, an independent developer with five years of experience building websites, dashboards and web applications with React, Next.js and Node.js.</p>
 <a className="btn" href="#work">Explore work ↓</a>
-<a className="link" href="https://www.linkedin.com/in/sweta-singh-0b91781bb/">LinkedIn ↗</a>
+<a className="link" href="#contact">Get a quote ↗</a>
 </article>
 </div>
-<section id="work">
+<Services/><section id="work">
 <div className="row">
 <h2>Selected work<i>.</i>
 </h2>
@@ -97,27 +87,7 @@ export default function Portfolio(){
 <p>{description}</p><a href={urls[index+2]} target="_blank" rel="noopener noreferrer">View project ↗</a>
 </details>
 ))}</div>
-<a href="https://webdevsweta.netlify.app/" style={{display:'inline-block',marginTop:22,color:'var(--b)'}}>Original portfolio & project links ↗</a>
-</section>
-<section id="services" className="skills">
-<h2>How I can help<i>.</i>
-</h2>
-<article>
-<span className="tag">01 / Product development</span>
-<p>Build a web app from your brief or extend an existing React or Next.js product with new screens and dashboards.</p>
-<span className="tag">02 / Backend & integrations</span>
-<p>Connect Node.js and Express APIs to payment services, file storage and databases including PostgreSQL, MySQL and MongoDB.</p>
-<span className="tag">03 / Maintenance</span>
-<p>Trace bugs across the interface and backend, resolve integration issues and improve slow pages.</p>
-</article>
-</section>
-<section id="contact">
-<h2>Have a project in mind<i>?</i>
-</h2>
-<p>Tell me what you’re building, what’s already working and where you need help.</p>
-<a href="mailto:swetasingh03052000@gmail.com">swetasingh03052000@gmail.com ↗</a>
-</section>
-</main>
+</section><More/><Contact/></main>
 <footer>
 <b>Sweta Singh · Noida, India</b>
 <a href="https://www.linkedin.com/in/sweta-singh-0b91781bb/">LinkedIn ↗</a>
