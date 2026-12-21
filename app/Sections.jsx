@@ -10,7 +10,7 @@ const services=[
  ['Agency partnerships','Add development capacity for a client deadline, an ongoing contract or a specific feature.']]
 export function Services(){
  return <section id="services"><div className="row"><h2>Development services<i>.</i></h2><a className="link" href="#contact">Discuss your brief ↗</a></div>
- <div className="cards">{services.map(([name,desc],i)=><article key={name}><span className="tag">0{i+1} /</span><h3>{name}</h3><p>{desc}</p></article>)}</div></section>
+ <div className="cards">{services.map(([name,desc],i)=><article key={name}><span className="service-icon" aria-hidden="true">{["▣","◇","↗","◎","▤","⌘","↔","✳","＋"][i]}</span><h3>{name}</h3><p>{desc}</p></article>)}</div></section>
 }
 export function More(){
 return <>
@@ -21,7 +21,7 @@ return <>
 <article><span className="tag">Professional experience</span>
 <h3>Isynbus Technologies</h3><b>MERN Stack Developer · From July 2024</b><p>React and Next.js applications, payment webhooks, third-party services and data workflows with Prisma and Sequelize.</p>
 <h3>Virtuzo Infosystems</h3><b>Software Development Engineer · 2022–2024</b><p>Search-friendly Next.js websites, page performance, REST APIs and MySQL stored procedures.</p></article></section>
-<section id="technologies"><h2>Technology stack<i>.</i></h2><div className="cards">{[["Frontend","React, Next.js, JavaScript, HTML, CSS"],["Backend","Node.js, Express, REST APIs, JWT"],["Databases","MySQL, PostgreSQL, MongoDB, Prisma, Sequelize"],["Integrations","AWS S3, Stripe, MLS APIs"],["Delivery","GitHub, Vercel, responsive testing"]].map(([a,b])=><article key={a}><h3>{a}</h3><p>{b}</p></article>)}</div></section><section id="process"><h2>How we’ll work<i>.</i></h2><div className="steps">{[
+<section id="technologies"><h2>Built around your business<i>.</i></h2><div className="cards">{[["Digital experiences","Responsive websites and customer portals."],["Business operations","CRM, admin panels and reporting."],["Mobile experiences","Android and iOS application planning and delivery."],["Connected systems","Payments, integrations and automation."],["Product growth","Maintenance, performance and ongoing improvements."]].map(([a,b])=><article key={a}><h3>{a}</h3><p>{b}</p></article>)}</div></section><section id="process"><h2>How we’ll work<i>.</i></h2><div className="steps">{[
 ['Scope','We review your goals, users and codebase, then agree on deliverables, timing and cost.'],
 ['Plan','We map key screens, integrations and milestones so you know what to review first.'],
 ['Build','I share working features for feedback and test key flows across screen sizes.'],
