@@ -5,7 +5,7 @@ export function Header(){
  const [open,set]=useState(false)
  return <header onKeyDown={e=>{if(e.key==='Escape')set(false)}}>
  <a href="#" onClick={()=>set(false)}><strong>Sweta Singh<i>.</i></strong></a>
- <nav id="navigation" className={open?'show':''}>{['Services','Work','Mobile','About','Blogs','Contact'].map(n=><a key={n} href={'#'+(n==='Solutions'?'technologies':n.toLowerCase())} onClick={()=>set(false)}>{n}</a>)}</nav>
+ <nav id="navigation" className={open?'show':''}>{['Journey','Services','Work','Mobile','Process','Contact'].map(n=><a key={n} href={'#'+(n==='Solutions'?'technologies':n.toLowerCase())} onClick={()=>set(false)}>{n}</a>)}</nav>
  <a className="btn" href="#contact" onClick={()=>set(false)}>Start a project ↗</a>
  <button className="menu" aria-controls="navigation" aria-expanded={open} onClick={()=>set(!open)}>{open?'Close ×':'Menu ☰'}</button></header>
 }
@@ -29,7 +29,7 @@ export function Contact(){
  <form onSubmit={submit}>
  <label>Name<input required autoComplete="name" name="name" maxLength="100" placeholder="Your name"/></label>
  <label>Email<input required type="email" name="email" autoComplete="email" placeholder="you@company.com"/></label>
- <label>Company<input name="company" autoComplete="organization" placeholder="Company name"/></label><label>Phone<input name="phone" type="tel" autoComplete="tel" placeholder="Phone (optional)"/></label><label>Timeline<input name="timeline" placeholder="Expected launch date"/></label><label>Project type<select name="service">{['Website development','Android / iOS app','CRM / admin panel','Custom software','Existing product','API or payments','Agency support','Hiring or contract','Other'].map(t=><option key={t}>{t}</option>)}</select></label>
+ <label>Company<input name="company" autoComplete="organization" placeholder="Company name"/></label><label>Phone<input name="phone" type="tel" autoComplete="tel" placeholder="Phone (optional)"/></label><label>Timeline<input name="timeline" placeholder="Expected launch date"/></label><label>Project type<select name="service">{['Website development','Android / iOS app','AI / workflow automation','CRM / admin panel','Custom software','Existing product','API or payments','Agency support','Hiring or contract','Other'].map(t=><option key={t}>{t}</option>)}</select></label>
  <label>Budget (optional)<input name="budget" placeholder="Amount and currency" maxLength="60"/></label>
  <label className="wide">Project brief<textarea required name="message" rows="5" maxLength="4000" placeholder="What do you want to build or improve?"/></label>
  <div className="wide">Your details go to Sweta via FormSubmit. Please leave out passwords and confidential information.</div>

@@ -1,7 +1,7 @@
 import './globals.css'
 export const metadata = {
- title: 'Sweta Singh — Web, Mobile & Software Development',
- description: 'End-to-end web applications, mobile apps, custom CRM, admin panels and product development for businesses and agencies.'
+ title: 'Sweta Singh — Full-Stack Developer & Digital Product Partner',
+ description: 'Explore Sweta Singh’s developer journey and portfolio: web, mobile, custom software, APIs, AI and automation for founders and agencies.'
 }
 export default function Layout({children}) {
  return <html lang="en"><body>{children}</body></html>

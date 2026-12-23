@@ -1,6 +1,7 @@
 import {Header,Contact} from './Client'
-import {Services,More} from './Sections'
+import {More} from './Sections'
 import {ProjectPreview,HeroShowcase,MobileStudio,Blogs} from './Showcase'
+import {StoryHero,Journey,Capabilities,Delivery,MotionReveal} from './Journey'
 const works=[
 { name:'Besein Sports', type:'Sports technology · AI', url:'https://www.beseinsports.com/', theme:'sports', desc:'A talent discovery platform connecting football players, scouts and clubs. Players showcase their abilities through match videos, while recruiters use dedicated search and review workflows to discover talent.', features:['Role-based dashboards for players, scouts and clubs','Video uploads to AWS S3 and AI-assisted skill insights','Authenticated access and Stripe subscription flows'], outcome:'One connected experience for player visibility and recruitment.' },
 { name:'Zien', type:'Real estate · Data platforms', url:'https://zien.ai/', theme:'property', desc:'A property discovery experience combining interactive maps and live MLS listings. Buyers explore relevant properties and agents use analytics to understand activity.', features:['Interactive map search with property filters','Live listing synchronization and lazy loading','Agent-facing analytics and activity views'], outcome:'A searchable, data-rich property experience.' },
@@ -14,10 +15,7 @@ const works=[
 ]
 export default function Portfolio(){
  return <><Header/><main>
- <div className="hero">
- <article><small>Available for freelance projects</small><h1>Digital products.<br/>Built end to end<i>.</i></h1><em>From idea to launch.</em><p>I’m Sweta Singh, a full-stack developer with five years of experience. I help founders, companies and agencies build websites, custom applications, dashboards and connected mobile experiences.</p><a className="btn" href="#contact">Discuss your project ↗</a><a className="link" href="#work">Explore work ↓</a></article>
- <HeroShowcase works={works}/></div>
- <Services/><section id="work"><div className="row"><h2>Selected work<i>.</i></h2><a className="link" href="#contact">Build something together ↗</a></div><p className="section-intro">Explore projects from my professional experience across sports, real estate, commerce, education and community platforms.</p>
+ <MotionReveal/><StoryHero/><Journey/><Capabilities/><section id="work"><div className="row"><h2>Selected work<i>.</i></h2><a className="link" href="#contact">Build something together ↗</a></div><p className="section-intro">Projects across sports, property, commerce, education and community platforms. Explore the products and their features.</p><div className="work-feature"><div><span className="tag">Product spotlight</span><h3>See the ideas<br/>come to life.</h3><p>Interact with the animated project showcase, then explore the full case studies below.</p></div><HeroShowcase works={works}/></div>
  <div className="case-list">{works.map((work)=><article className="case-study" key={work.name}><ProjectPreview work={work}/><div className="case-info"><span className="tag">{work.type}</span><h3>{work.name}</h3><p>{work.desc}</p><ul>{work.features.map(f=><li key={f}>{f}</li>)}</ul><p className="outcome">{work.outcome}</p><a className="case-link" href={work.url} target="_blank" rel="noopener noreferrer">Visit project ↗</a></div></article>)}</div></section>
- <MobileStudio/><More/><Blogs/><Contact/></main><footer><b>Sweta Singh · India</b><a href="https://www.linkedin.com/in/sweta-singh-0b91781bb/">LinkedIn ↗</a><a href="https://github.com/swetasingh03">GitHub ↗</a><a href="#">Back to top ↑</a></footer></>
+ <MobileStudio/><Delivery/><More/><Blogs/><Contact/></main><footer><b>Sweta Singh · India</b><a href="https://www.linkedin.com/in/sweta-singh-0b91781bb/">LinkedIn ↗</a><a href="https://github.com/swetasingh03">GitHub ↗</a><a href="#">Back to top ↑</a></footer></>
 }
