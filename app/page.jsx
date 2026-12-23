@@ -1,4 +1,5 @@
 import {Header,Contact} from './Client'
+import DayIntro from './DayIntro'
 import {More} from './Sections'
 import {MobileStudio,Blogs} from './Showcase'
 import {Journey,Capabilities,Delivery,MotionReveal} from './Journey'
@@ -18,6 +19,6 @@ const unsortedWorks=[
 const order=['property','sports','fitness','shop','art','learn','social','print','logistics','quiz']
 const works=order.map(theme=>unsortedWorks.find(w=>w.theme===theme))
 export default function Portfolio(){
- return <><Header/><main>
+ return <><DayIntro/><Header/><main>
  <MotionReveal/><CinematicHero/><Journey/><Objective/><Capabilities/><ProjectWorlds works={works}/><MobileStudio/><Delivery/><Technology/><More/><Blogs/><Contact/></main><footer><b>Sweta Singh · India</b><a href="https://www.linkedin.com/in/sweta-singh-0b91781bb/">LinkedIn ↗</a><a href="https://github.com/swetasingh03">GitHub ↗</a><a href="#">Back to top ↑</a></footer></>
 }

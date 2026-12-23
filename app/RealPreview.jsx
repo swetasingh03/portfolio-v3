@@ -13,26 +13,27 @@ export const projectProfiles={
  logistics:{title:'Cross-border commerce',summary:'Freight technology and global retail infrastructure',position:'100% 100%',type:'dashboard',nav:['Overview','Shipping','Rates','Documentation'],steps:[['Plan','Shipping options','Retailers explore cross-border shipping modes.'],['Compare','Freight rates','Review available shipping rates and options.'],['Deliver','Export documentation','Understand the documentation and door-to-door logistics journey.']],metrics:[['Shipping','Multiple modes'],['Freight rates','Compare'],['Documents','Export']],rows:[['Example route · International','Quote'],['Freight selection','Review'],['Export documentation','Prepare']],skills:['SaaS product UI','Logistics workflows','Commerce interfaces','Responsive development']},
  quiz:{title:'Online competition experience',summary:'Secure quiz entry and payment validation',position:'50% 0%',type:'dashboard',nav:['Competitions','Entry','Payments','Account'],steps:[['Enter','Competition access','A participant begins the paid entry flow.'],['Validate','Transaction check','The entry flow validates payment status.'],['Participate','Secure access','A verified participant continues to the competition.']],metrics:[['Competition','Entry'],['Payment','Validation'],['Session','Secure access']],rows:[['Competition entry · Example','Started'],['Payment status · Example','Verified'],['Participant session','Ready']],skills:['Payment integration','Session management','Transaction validation','Authentication']}
 }
-export function RealPreview({work}) {
- const profile=projectProfiles[work.theme];const [step,setStep]=useState(0),[playing,setPlaying]=useState(true);const scene=useRef(null),visible=useRef(true)
- useEffect(()=>{let e=scene.current;if(!e)return;const ob=new IntersectionObserver(([v])=>{visible.current=v.isIntersecting});ob.observe(e);return()=>ob.disconnect()},[])
- useEffect(()=>{if(!playing||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const t=setInterval(()=>{if(visible.current)setStep(s=>(s+1)%3)},4300);return()=>clearInterval(t)},[playing])
- function move(e){if(e.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--tilt-x',((e.clientX-r.left)/r.width-.5)*9+'deg');e.currentTarget.style.setProperty('--tilt-y',((e.clientY-r.top)/r.height-.5)*-7+'deg')}
- const [phase,heading,copy]=profile.steps[step]
- return <div className={'real-scene '+work.theme} ref={scene} style={{'--photo-pos':profile.position}} onPointerMove={move} onPointerLeave={e=>{e.currentTarget.style.setProperty('--tilt-x','0deg');e.currentTarget.style.setProperty('--tilt-y','0deg')}}>
- <div className="real-backdrop" aria-hidden="true"/><div className="real-shade"/><div className="real-top"><span><i/> INTERACTIVE PRODUCT CONCEPT</span><span>{work.type}</span></div>
- <div className="real-device">
-  <div className="device-top"><span className="device-dots"><i/><i/><i/></span><span className="address-bar">▣ &nbsp; {new URL(work.url).hostname}</span><span className="browser-tools">···</span></div>
-  <div className={"device-ui "+(profile.type==="store"?"store-interface":"dashboard-interface")}>
-   <aside className="device-sidebar"><div className="device-brand"><span>{work.name.slice(0,1)}</span><b>{work.name}</b></div>{profile.nav.map((n,i)=><div key={n} className={(i===Math.min(step+1,3)?'sidebar-active':'')}><span>{['◉','▦','◇','▤'][i]}</span>{n}</div>)}<div className="sidebar-footer">Concept preview</div></aside>
-   <div className="device-content">
-    <div className="device-heading"><div><small>{profile.summary}</small><h4>{profile.title}</h4></div><span>●</span></div>
-    <div className={'device-banner '+(profile.type==='store'?'store-banner':'')}><div className="device-photo"/><div className="banner-gradient"/><div className="banner-content"><small>{phase}</small><h5>{heading}</h5><span>{copy}</span></div><div className="banner-status"><i/> {step===2?'Review':'In progress'}</div>{work.theme==='sports'&&<div className="video-timeline"><span>▶</span><i><b style={{width:(step+1)*33+'%'}}/></i><span>Match footage</span></div>}{work.theme==='property'&&<div className="map-overlay"><i/><i/><i/></div>}</div>
-    <div className="device-metrics">{profile.metrics.map(([key,value],i)=><div className={i===step?'metric-selected':''} key={key}><small>{key}</small><b>{value}</b><span className="metric-track"><i style={{width:i===step?'100%':'35%'}}/></span></div>)}</div>
-    <div className={"device-table "+(profile.type==="store"?"catalogue-grid":"")}><div className="table-head"><b>{profile.type==='store'?'Explore options':'Sample workspace'}</b><span>Illustrative</span></div>{profile.rows.map(([name,status],i)=><div key={name} className={'sample-row '+(i===step?'sample-active':'')}><span className="row-thumbnail" style={{backgroundPosition:profile.position}}/><span>{name}</span><b>{status}</b></div>)}</div>
-   </div>
-  </div>
+const publicMedia={
+ property:[{src:'/project-media/zien-dashboard.jpg',label:'Dashboard'},{src:'/project-media/zien-crm.jpg',label:'CRM'},{src:'/project-media/zien-social.jpg',label:'Social'}],
+ fitness:[{src:'https://sherpasports.ai/videos/Sherpa%20Marketing%20Demo_v3.mp4',label:'Official product demo',video:true,poster:'/project-media/sherpa-poster.jpg'}],
+ shop:[{src:'/project-media/shop-product.jpg',label:'Original storefront product'}],
+ print:[{src:'/project-media/print-product.jpg',label:'Original product image'},{src:'/project-media/print-detail.jpg',label:'Product details'}],
+ sports:[{src:'/project-media/besein-home.jpg',label:'Original mobile app preview'},{src:'https://www.beseinsports.com/images/landing-banner-video.mp4',label:'Original website video',video:true}],
+};
+export function RealPreview({work,concept}){
+ const profile=projectProfiles[work.theme], media=publicMedia[work.theme]||[];
+ const [step,setStep]=useState(0),[asset,setAsset]=useState(0),[playing,setPlaying]=useState(true),[failed,setFailed]=useState(false);
+ const scene=useRef(null),visible=useRef(true);
+ useEffect(()=>{const ob=new IntersectionObserver(([v])=>visible.current=v.isIntersecting);if(scene.current)ob.observe(scene.current);return()=>ob.disconnect()},[]);
+ useEffect(()=>{if(!playing||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const t=setInterval(()=>{if(visible.current){setStep(s=>(s+1)%3);if(media.length>1){setAsset(a=>(a+1)%media.length);setFailed(false)}}},6200);return()=>clearInterval(t)},[playing,media.length]);
+ const [phase,heading,copy]=profile.steps[step],selected=media[asset],real=selected&&!failed;
+ return <div className={'project-preview '+work.theme} ref={scene}>
+ <div className="preview-head"><span><i/>{real?'FROM ORIGINAL WEBSITE':'ILLUSTRATED PRODUCT FLOW'}</span><a href={work.url} target="_blank" rel="noopener noreferrer">Open live site ↗</a></div>
+ <div className={'preview-visual '+(real?'has-media':'has-concept')} key={real?selected.src:work.theme}>
+ {real?<div className="original-browser"><div className="original-bar"><span>● ● ●</span><span>{new URL(work.url).hostname}</span><span>↗</span></div>{selected.video?<video src={selected.src} poster={selected.poster} autoPlay={playing} loop muted playsInline controls onError={()=>setFailed(true)}/>:<img src={selected.src} alt={work.name+' – '+selected.label+' asset from original site'} onError={()=>setFailed(true)}/>}</div>:<div className="concept-3d">{concept}<div className="concept-label"><b>{profile.title}</b><span>{profile.summary}</span></div></div>}
  </div>
- <div className="real-flow"><div className="flow-header"><span>Product workflow</span><button aria-label={playing?'Pause project animation':'Play project animation'} onClick={()=>setPlaying(p=>!p)}>{playing?'Ⅱ':'▶'}</button></div><div className="flow-steps">{profile.steps.map(([title],i)=><button key={title} className={i===step?'flow-active':''} aria-pressed={i===step} onClick={()=>{setStep(i);setPlaying(false)}}><span>{i+1}</span>{title}</button>)}</div><div className="flow-description" key={heading}><b>{heading}</b><span>{copy}</span></div></div><div className="real-caption">Illustrative product interface and sample data · not a live screenshot</div>
+ <div className="preview-caption">{real?'Original public website media · '+selected.label:'Conceptual 3D illustration · not a website screenshot'}</div>
+ {media.length>1&&<div className="media-tabs" aria-label="Original project media">{media.map((m,i)=><button key={m.src} aria-pressed={asset===i} onClick={()=>{setAsset(i);setFailed(false);setPlaying(false)}}>{m.label}</button>)}</div>}
+ <div className="project-flow"><div className="flow-header"><span>How the product works</span><button aria-label={playing?'Pause project animation':'Play project animation'} onClick={()=>setPlaying(p=>!p)}>{playing?'Ⅱ':'▶'}</button></div><div className="flow-steps">{profile.steps.map(([title],i)=><button key={title} className={i===step?'flow-active':''} aria-pressed={i===step} onClick={()=>{setStep(i);setPlaying(false)}}>{title}</button>)}</div><div className="flow-description" key={heading}><b>{heading}</b><span>{copy}</span></div></div>
  </div>
 }
