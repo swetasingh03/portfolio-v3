@@ -21,7 +21,7 @@ return <>
 <article><span className="tag">Professional experience</span>
 <h3>Isynbus Technologies</h3><b>MERN Stack Developer · From July 2024</b><p>React and Next.js applications, payment webhooks, third-party services and data workflows with Prisma and Sequelize.</p>
 <h3>Virtuzo Infosystems</h3><b>Software Development Engineer · 2022–2024</b><p>Search-friendly Next.js websites, page performance, REST APIs and MySQL stored procedures.</p></article></section>
-<section id="technologies"><h2>Built around your business<i>.</i></h2><div className="cards">{[["Digital experiences","Responsive websites and customer portals."],["Business operations","CRM, admin panels and reporting."],["Mobile experiences","Android and iOS application planning and delivery."],["Connected systems","Payments, integrations and automation."],["Product growth","Maintenance, performance and ongoing improvements."]].map(([a,b])=><article key={a}><h3>{a}</h3><p>{b}</p></article>)}</div></section><section id="faq" className="skills"><h2>Common questions<i>.</i></h2><article>{[
+<section id="faq" className="skills"><h2>Common questions<i>.</i></h2><article>{[
 ['Can you take over an existing app?','Yes. Share the stack and the issue you want fixed. I’ll start by reviewing the affected flow and identifying dependencies.'],
 ['How do you estimate a project?','I look at the screens, business rules, integrations and deadline. For a larger build, we can split the estimate into milestones.'],
 ['Do you work with remote teams?','Yes. I’m based in India and work remotely. We can agree on meeting times and use written updates between reviews.'],
