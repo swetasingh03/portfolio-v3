@@ -15,7 +15,7 @@ function seed() {
   return {
     business: 'Sharma Packaging', bankRate: 6.25,
     invoices: [
-      make(1, 'Kaveri Foods', 'Suresh', 248000, 132, 45, { log: [{ kind: 'reminder', on: ago(40), text: 'Gentle reminder sent' }, { kind: 'reminder', on: ago(12), text: 'Firm reminder sent' }], payments: [{ on: ago(60), amount: 50000 }] }),
+      make(1, 'Kaveri Foods', 'Suresh', 248000, 132, 45, { log: [{ kind: 'payment', on: ago(60), text: '₹50,000 received' }, { kind: 'reminder', on: ago(40), text: 'Gentle reminder sent' }, { kind: 'reminder', on: ago(12), text: 'Firm reminder sent' }], payments: [{ on: ago(60), amount: 50000 }] }),
       make(2, 'Nandini Textiles', 'Farah', 86500, 74, 30, { promise: ago(6), log: [{ kind: 'promise', on: ago(16), text: `Promised to pay by ${showDate(ago(6))}` }] }),
       make(3, 'BlueLeaf Cafe', 'Dev', 18400, 21, null),
       make(4, 'Zaika Kitchens', 'Harpreet', 132000, 68, 45, { promise: addDays(t, 4), log: [{ kind: 'reminder', on: ago(5), text: 'Firm reminder sent' }, { kind: 'promise', on: ago(5), text: `Promised to pay by ${showDate(addDays(t, 4))}` }] }),
