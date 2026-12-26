@@ -3,7 +3,8 @@ import DayIntro from './DayIntro'
 import {More} from './Sections'
 import {MobileStudio,Blogs} from './Showcase'
 import {Journey,Capabilities,Delivery,MotionReveal} from './Journey'
-import {CinematicHero,ProjectWorlds,Objective,Technology} from './Cinematic'
+import {ProjectWorlds,Objective,Technology} from './Cinematic'
+import {AvatarHero,AvatarAbout} from './AvatarExperience'
 const unsortedWorks=[
 { name:'Besein Sports', type:'Sports technology · AI', tech:['Next.js','Node.js','Express.js','JWT','AWS S3','Python integration','Stripe'], url:'https://www.beseinsports.com/', theme:'sports', desc:'A talent discovery platform connecting football players, scouts and clubs. Players showcase their abilities through match videos, while recruiters use dedicated search and review workflows to discover talent.', features:['Role-based dashboards for players, scouts and clubs','Video uploads to AWS S3 and AI-assisted skill insights','Authenticated access and Stripe subscription flows'], outcome:'One connected experience for player visibility and recruitment.' },
 { name:'Zien AI', type:'Real estate · Data platforms', tech:['MLS API','Map-based search','Live data synchronization'], url:'https://zien.ai/', theme:'property', desc:'A real-estate intelligence ecosystem combining property data, discovery, analytics and agent workflows. My featured work focuses on map search, listing synchronization and agent activity views.', features:['Interactive map search with property filters','Live listing synchronization and lazy loading','Agent-facing analytics and activity views'], outcome:'A searchable, data-rich property experience.' },
@@ -20,5 +21,5 @@ const order=['property','sports','fitness','shop','art','learn','social','print'
 const works=order.map(theme=>unsortedWorks.find(w=>w.theme===theme))
 export default function Portfolio(){
  return <><DayIntro/><Header/><main>
- <MotionReveal/><CinematicHero/><Journey/><Objective/><Capabilities/><ProjectWorlds works={works}/><MobileStudio/><Delivery/><Technology/><More/><Blogs/><Contact/></main><footer><b>Sweta Singh · India</b><a href="https://www.linkedin.com/in/sweta-singh-0b91781bb/">LinkedIn ↗</a><a href="https://github.com/swetasingh03">GitHub ↗</a><a href="#">Back to top ↑</a></footer></>
+ <MotionReveal/><AvatarHero/><AvatarAbout/><Journey/><ProjectWorlds works={works}/><Objective/><Capabilities/><MobileStudio/><Delivery/><Technology/><More/><Blogs/><Contact/></main><footer><b>Sweta Singh · India</b><a href="https://www.linkedin.com/in/sweta-singh-0b91781bb/">LinkedIn ↗</a><a href="https://github.com/swetasingh03">GitHub ↗</a><a href="#">Back to top ↑</a></footer></>
 }
