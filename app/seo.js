@@ -1,0 +1,29 @@
+import { email, featured, github, linkedin } from './content'
+import { services } from './services'
+import { skillGroups } from './skills'
+
+export const site = 'https://swetasingh.vercel.app'
+export const title = 'Sweta Singh | Freelance MERN Stack & Next.js Developer in India'
+export const description =
+  'Hire Sweta Singh, a freelance full-stack developer in India with 4.5+ years in React, Next.js and Node.js. Web apps, SaaS MVPs, dashboards, APIs and payments.'
+
+// Tells search engines who this page is about and what she offers.
+export const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${site}/#website`, url: site, name: 'Sweta Singh', inLanguage: 'en', publisher: { '@id': `${site}/#person` } },
+    { '@type': 'ProfilePage', '@id': `${site}/#page`, url: site, name: title, description, isPartOf: { '@id': `${site}/#website` }, mainEntity: { '@id': `${site}/#person` } },
+    {
+      '@type': 'Person', '@id': `${site}/#person`, name: 'Sweta Singh', url: site, image: `${site}/sweta-portrait.webp`, email: `mailto:${email}`,
+      jobTitle: 'Freelance MERN Stack Developer', description,
+      address: { '@type': 'PostalAddress', addressLocality: 'Noida', addressRegion: 'Uttar Pradesh', addressCountry: 'IN' },
+      worksFor: { '@type': 'Organization', name: 'Isynbus Technologies' },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Delhi University' },
+      knowsLanguage: ['en', 'hi'],
+      knowsAbout: ['MERN stack', 'Full-stack web development', ...skillGroups.flatMap((g) => g.items)],
+      sameAs: [linkedin, github],
+      makesOffer: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.text } }))
+    },
+    { '@type': 'ItemList', name: 'Projects by Sweta Singh', itemListElement: featured.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'CreativeWork', name: p.name, description: `${p.kind}. ${p.text}`, url: p.url } })) }
+  ]
+}

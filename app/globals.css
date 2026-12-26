@@ -46,15 +46,15 @@ h2 { font-size: clamp(2.25rem, 5vw, 4.25rem); }
 .story-still::before { content: ''; position: absolute; width: 98.6%; aspect-ratio: 1; left: 0.7%; bottom: 0.6%; border-radius: 50%; background: var(--spectrum); }
 .story-still img { position: relative; width: 100%; height: 100%; }
 .story.live .story-still { display: none; }
-.story-text { position: relative; overflow-x: clip; margin-top: -100vh; margin-top: -100svh; }
+.story-text { position: relative; overflow: clip; margin-top: -100vh; margin-top: -100svh; }
 .panel { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; scroll-margin-top: -5rem; }
 .panel > div { width: min(100%, 31rem); }
 .panel.light { color: var(--ink); }
 .hero > div { width: min(100%, 44rem); }
 .hello { font-size: clamp(1.15rem, 1.8vw, 1.6rem); font-stretch: 112%; font-weight: 560; }
 h1 { font-size: clamp(2.9rem, 6.3vw, 6.1rem); line-height: 1; letter-spacing: -0.04em; font-weight: 700; margin-top: 0.12em; white-space: nowrap; }
-.hero-role { width: fit-content; padding-block: 0.1em 0.16em; font-size: clamp(1.45rem, 2.95vw, 2.9rem); font-stretch: 116%; font-weight: 640; line-height: 1.1; letter-spacing: -0.03em; }
-.hero-line { margin-top: 0.5rem; font-size: clamp(1.1rem, 1.7vw, 1.5rem); font-stretch: 110%; font-weight: 540; }
+.hero-role { display: block; width: fit-content; padding-block: 0.1em 0.16em; font-size: clamp(1.05rem, 2.6vw, 2.6rem); white-space: nowrap; font-stretch: 116%; font-weight: 640; line-height: 1.1; letter-spacing: -0.03em; }
+.hero-line { margin-top: 0.5rem; max-width: 34rem; font-size: clamp(1.05rem, 1.45vw, 1.3rem); line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.2rem; }
 .light .button.quiet { background: var(--mist); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .light .button.quiet:hover { background: var(--ink); color: var(--paper); filter: none; }
@@ -84,9 +84,15 @@ dt { line-height: 1.35; }
 .skill-group ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem 1rem; }
 .skill-group .skill { will-change: transform; transform-origin: 1rem 50%; pointer-events: none; }
 
+.services { background: var(--paper); padding-top: clamp(5rem, 11vw, 9rem); }
+.service-list { display: block; margin: 0; }
+.service-list > div { display: grid; gap: 0.4rem 2.5rem; padding: 1.5rem 0; border-top: 1px solid rgb(18 10 38 / 0.2); }
+.service-list > div:last-child { border-bottom: 1px solid rgb(18 10 38 / 0.2); }
+.service-list dt { font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.2; font-stretch: 114%; font-weight: 640; letter-spacing: -0.02em; }
+.service-list dd { font-size: 1.1rem; line-height: 1.6; font-stretch: 100%; font-weight: 400; letter-spacing: 0; max-width: 40rem; }
 .work { background: var(--paper); padding-block: clamp(5rem, 11vw, 9rem); }
 .work-head { display: grid; gap: 1.2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-.work-head h2 { max-width: 14ch; }
+.work-head h2 { max-width: 15ch; }
 .work-head p { max-width: 34rem; font-size: 1.15rem; }
 .card { display: grid; border-radius: 1.4rem; overflow: hidden; margin-bottom: 1.25rem; }
 .card-text { padding: clamp(1.6rem, 4vw, 3.75rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
@@ -144,6 +150,7 @@ form .button { justify-self: start; }
   .card { grid-template-columns: 1fr 1.15fr; }
   .card-media { padding: 2rem 2.5rem 2rem 0; perspective: 1100px; }
   .more a { grid-template-columns: 1fr 1.8fr auto; align-items: baseline; }
+  .service-list > div { grid-template-columns: 1fr 1.35fr; align-items: baseline; }
   .job { grid-template-columns: 1fr 1.5fr; }
   .contact-grid { grid-template-columns: 1.1fr 1fr; gap: clamp(3rem, 7vw, 7rem); }
 }
@@ -172,6 +179,7 @@ form .button { justify-self: start; }
   .about p { font-size: 1rem; line-height: 1.5; margin-top: 0.7rem; }
   .about h2 { font-size: 1.85rem; }
   .long { display: none; }
+  .hero-role { font-size: min(5.3vw, 2rem); }
   .skills-intro { align-items: center; padding-bottom: 0; }
   .skills-intro > div { width: 7.5rem; }
   .skills-intro h2 { font-size: 1.4rem; }

@@ -2,6 +2,7 @@ import { GalaxyStory } from './GalaxyStory'
 import { ProjectDeck } from './ProjectDeck'
 import { ContactForm } from './ContactForm'
 import { Skill, skillGroups } from './skills'
+import { services } from './services'
 import { email, featured, github, jobs, linkedin, more } from './content'
 
 export default function Portfolio() {
@@ -13,6 +14,7 @@ export default function Portfolio() {
         <nav aria-label="Main">
           <a href="#about">About</a>
           <a className="wide-only" href="#skills">Skills</a>
+          <a className="wide-only" href="#services">Services</a>
           <a href="#work">Work</a>
           <a className="wide-only" href="#experience">Experience</a>
           <a href="#contact">Contact</a>
@@ -23,7 +25,7 @@ export default function Portfolio() {
           <div className="panel skills-intro" id="skills">
             <div>
               <h2>Technical skills</h2>
-              <p>Everything I build with</p>
+              <p>MERN stack, Next.js, databases and payments</p>
             </div>
           </div>
           <div className="wrap panel skills-grid">
@@ -37,14 +39,28 @@ export default function Portfolio() {
           </div>
         </GalaxyStory>
 
+        <section id="services" className="services">
+          <div className="wrap">
+            <div className="work-head">
+              <h2>Web development <span className="spectrum">you can hire me for</span></h2>
+              <p>I take on freelance and contract projects for startups, agencies and businesses, as one developer for the frontend, backend and database.</p>
+            </div>
+            <dl className="service-list">
+              {services.map((s) => (
+                <div key={s.name}><dt>{s.name}</dt><dd>{s.text}</dd></div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
         <section id="work" className="work">
           <div className="wrap work-head">
-            <h2>Products <span className="spectrum">I’ve helped build</span></h2>
-            <p>Twelve products across sports, property, commerce, education and data dashboards. Five in detail, seven more below.</p>
+            <h2>React and Next.js projects <span className="spectrum">I’ve helped build</span></h2>
+            <p>Twelve web applications across sports, real estate, e-commerce, education and data dashboards. Five in detail, seven more below.</p>
           </div>
           <ProjectDeck projects={featured} />
           <div className="wrap more">
-            <h3>More projects</h3>
+            <h3>More web development projects</h3>
             <ul>
               {more.map((p) => (
                 <li key={p.name}>
@@ -61,7 +77,7 @@ export default function Portfolio() {
 
         <section id="experience" className="experience">
           <div className="wrap">
-            <h2>Experience</h2>
+            <h2>Full-stack developer experience</h2>
             {jobs.map((j) => (
               <article key={j.when} className="job">
                 <div>
@@ -78,8 +94,8 @@ export default function Portfolio() {
         <section id="contact" className="contact">
           <div className="wrap contact-grid">
             <div>
-              <h2>Tell me what you’re building</h2>
-              <p>I’m available for freelance and contract work. A few lines about the project and your timeline is plenty to start.</p>
+              <h2>Hire a freelance full-stack developer</h2>
+              <p>I’m available for freelance and contract web development, working remotely from India. A few lines about the project and your timeline is plenty to start.</p>
               <a className="contact-mail" href={`mailto:${email}`}>{email}</a>
             </div>
             <ContactForm />
@@ -87,7 +103,7 @@ export default function Portfolio() {
         </section>
       </main>
       <footer className="wrap foot">
-        <span>Sweta Singh, Noida, India</span>
+        <span>Sweta Singh, freelance full-stack developer in Noida, India</span>
         <span>
           <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           <a href={github} target="_blank" rel="noreferrer">GitHub</a>

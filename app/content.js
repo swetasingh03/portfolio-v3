@@ -11,28 +11,28 @@ export const featured = [
     tools: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'MySQL', 'JWT', 'AWS S3', 'Stripe', 'Python']
   },
   {
-    name: 'Zien', kind: 'Real estate platform', url: 'https://zien.ai/', tone: 'mist',
+    name: 'Zien', kind: 'Real estate web application', url: 'https://zien.ai/', tone: 'mist',
     image: '/project-media/zien-dashboard.jpg', w: 850, h: 377, alt: 'Zien dashboard showing lead velocity and active leads',
     text: 'Property search with live listings, and a dashboard where agents follow their leads.',
     points: ['Real-time listings and sync through the MLS API', 'Agent dashboard with analytics, lead tracking and reports', 'Faster loading with pagination and lazy loading'],
     tools: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'PostgreSQL', 'MLS API']
   },
   {
-    name: 'Answer & Win', kind: 'Quiz platform', url: 'https://www.answerandwin.co.uk/', tone: 'night',
+    name: 'Answer & Win', kind: 'Quiz web app with online payments', url: 'https://www.answerandwin.co.uk/', tone: 'night',
     image: '/project-media/answer-and-win.jpg', w: 1100, h: 692, alt: 'Answer & Win home page for a weekly UK quiz competition',
     text: 'A weekly quiz competition with paid entry, built end to end.',
     points: ['Paid participation through integrated payment gateways', 'Backend logic for quiz flow and user access', 'Transaction validation before entry'],
     tools: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'MongoDB']
   },
   {
-    name: 'Pulse', kind: 'Service health dashboard', url: 'https://pulse-sweta03.vercel.app/', tone: 'mist',
+    name: 'Pulse', kind: 'React analytics dashboard for service health', url: 'https://pulse-sweta03.vercel.app/', tone: 'mist',
     image: '/project-media/pulse.webp', w: 1200, h: 755, alt: 'Pulse dashboard with request, error rate and latency charts for eight services',
     text: 'Shows which service needs attention first, then lets you trace its errors, latency, traffic and cost day by day. Runs on a sample data set.',
     points: ['Flags the biggest rise in error rate', 'Filters by service and date, with shareable links', 'Search, sorting and CSV export', 'Light and dark themes'],
     tools: ['React.js', 'JavaScript', 'Node.js', 'Recharts']
   },
   {
-    name: 'Morning Brief', kind: 'Stock watchlist and daily brief', url: 'https://mini-morning-brief-seven.vercel.app/', tone: 'night',
+    name: 'Morning Brief', kind: 'Stock market dashboard and watchlist', url: 'https://mini-morning-brief-seven.vercel.app/', tone: 'night',
     image: '/project-media/morning-brief.webp', w: 1200, h: 755, alt: 'Morning Brief dashboard with daily price moves and flag distribution',
     text: 'A daily summary of the stocks you follow, with unusual moves flagged and sorted to the top. Uses fictional sample stocks.',
     points: ['Flags large moves, volume spikes and 20-day highs', 'Watchlist saved through a REST API', 'CSV import job with a PostgreSQL store', 'Runs in Docker, with tests for the calculations'],
@@ -41,12 +41,12 @@ export const featured = [
 ]
 
 export const more = [
-  { name: 'Sherpa Sports', text: 'Scouting, recruiting and contract workflows for sports organisations', url: 'https://sherpasports.ai/' },
-  { name: 'Fast Printer', text: 'Online print shop for banners, books and posters', url: 'https://fastprinter.codesmile.in/products/?id=prod_1788256807425' },
+  { name: 'Sherpa Sports', text: 'Sports management platform for scouting, recruiting and contracts', url: 'https://sherpasports.ai/' },
+  { name: 'Fast Printer', text: 'E-commerce print shop for banners, books and posters', url: 'https://fastprinter.codesmile.in/products/?id=prod_1788256807425' },
   { name: 'JustHung', text: 'Virtual exhibitions where visitors explore and buy art', url: 'https://justhung.com/timecapsule/bluerain/' },
   { name: 'World2Door', text: 'Cross-border commerce and freight for retailers', url: 'https://www.world2door.com/' },
-  { name: 'Strategic Softflow', text: 'Online storefront and product catalogue', url: 'https://strategicsoftflow.com/' },
-  { name: 'Viddhyaa', text: 'Tutoring and online learning for students and teachers', url: 'https://viddhyaa.codesmile.in/' },
+  { name: 'Strategic Softflow', text: 'E-commerce storefront and product catalogue', url: 'https://strategicsoftflow.com/' },
+  { name: 'Viddhyaa', text: 'E-learning platform for tutoring, students and teachers', url: 'https://viddhyaa.codesmile.in/' },
   { name: 'Bunchy', text: 'A community app built around shared hobbies', url: 'https://bunchy.io/login' }
 ]
 

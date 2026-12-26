@@ -429,7 +429,12 @@ export async function startGalaxy(canvas, root, cancelled) {
   ro.observe(canvas)
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting
-    if (!visible) document.documentElement.dataset.story = 'dark'
+    if (!visible) {
+      // jumped past the story: settle everything now, since the loop is about to stop
+      at = null
+      draw(0)
+      document.documentElement.dataset.story = 'dark'
+    }
     if (visible && !frame) {
       last = performance.now()
       frame = requestAnimationFrame(loop)
