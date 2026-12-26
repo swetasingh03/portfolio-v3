@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
+import { makeAvatar } from './avatar'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
 const W = 4.2
@@ -8,13 +9,26 @@ const T = 0.2 // plate thickness
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const ease = (v) => v * v * (3 - 2 * v)
 
-// A full stack, built as one: interface, application, data, integrations.
-export function startStack(canvas, root) {
+const lerp = (a, b, k) => a + (b - a) * k
+const track = (keys, at) => {
+  const i = Math.min(keys.length - 2, Math.floor(at))
+  return lerp(keys[i], keys[i + 1], ease(clamp(at - i)))
+}
+
+// Scroll stops: 0 hero, 1 about, then interface, application, data, integrations.
+export async function startStack(canvas, root, cancelled) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.05
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
+
+  const avatar = await makeAvatar(renderer)
+  if (cancelled()) {
+    avatar.dispose()
+    renderer.dispose()
+    return
+  }
 
   const scene = new THREE.Scene()
   const pmrem = new THREE.PMREMGenerator(renderer)
@@ -27,7 +41,7 @@ export function startStack(canvas, root) {
   key.position.set(-4, 9, 5)
   key.castShadow = true
   key.shadow.mapSize.set(2048, 2048)
-  Object.assign(key.shadow.camera, { left: -5, right: 5, top: 6, bottom: -6, near: 1, far: 22 })
+  Object.assign(key.shadow.camera, { left: -5, right: 5, top: 8, bottom: -7, near: 0.5, far: 26 })
   key.shadow.bias = -0.0006
   key.shadow.normalBias = 0.045
   const rim = new THREE.DirectionalLight('#a9d4ff', 2)
@@ -75,9 +89,15 @@ export function startStack(canvas, root) {
   block(ui, ice, 0.43, -1.13, 3, 0.06, 0.3)
   block(ui, apricot, 1.6, -1.13, 0.42, 0.06, 0.15, 0.06, 0.03)
   block(ui, ice, -0.12, 0.28, 1.9, 0.05, 2)
+  const shade = mesh(new THREE.CircleGeometry(0.95, 48), new THREE.MeshBasicMaterial({ color: '#260511', transparent: true, opacity: 0.16, depthWrite: false }), -0.2, T / 2 + 0.056, 0.72, ui)
+  shade.rotation.x = -Math.PI / 2
+  shade.scale.y = 0.42
+  shade.castShadow = shade.receiveShadow = false
+  avatar.group.position.set(-0.2, T / 2 + 0.05, 0.62)
+  ui.add(avatar.group)
   const bars = []
   for (let i = 0; i < 7; i++) {
-    const b = block(ui, i === 5 ? apricot : wine, -0.84 + i * 0.24, 0.35, 0.14, 1, 0.5, 0.05, 0.03)
+    const b = block(ui, i === 5 ? apricot : wine, -0.84 + i * 0.24, -0.4, 0.14, 1, 0.4, 0.05, 0.03)
     b.position.y = 0
     bars.push(b)
   }
@@ -154,6 +174,44 @@ export function startStack(canvas, root) {
     return { wire, bead, phase: i * 0.25 }
   })
 
+  // Small objects that keep her company, one per layer of the stack
+  const orbit = new THREE.Group()
+  scene.add(orbit)
+  const charms = []
+  const charm = (angle, radius, y, size, build) => {
+    const g = new THREE.Group()
+    build(g)
+    orbit.add(g)
+    charms.push({ g, angle, radius, y, size })
+  }
+  const bar = (g, m, x, y, w, h, rot = 0, d = 0.16) => {
+    const o = mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(w, h, d) * 0.45), m, x, y, 0, g)
+    o.rotation.z = rot
+    return o
+  }
+  charm(0.35, 2.05, 3.5, 0.95, (g) => {
+    for (const s of [-1, 1]) {
+      bar(g, wine, s * 0.42, 0.15, 0.13, 0.46, s * 0.75)
+      bar(g, wine, s * 0.42, -0.15, 0.13, 0.46, s * -0.75)
+    }
+    bar(g, paper, 0, 0, 0.12, 0.72, -0.3)
+  })
+  charm(2.75, 2.0, 2.9, 0.9, (g) => {
+    for (let i = 0; i < 3; i++) mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.19, 40), i === 1 ? steel : paper, 0, (i - 1) * 0.24, 0, g)
+  })
+  charm(3.6, 2.1, 1.35, 1, (g) => {
+    bar(g, wine, 0, 0, 0.9, 0.58, 0, 0.07)
+    bar(g, paper, 0, 0.11, 0.9, 0.1, 0, 0.085)
+    bar(g, apricot, -0.27, -0.13, 0.18, 0.13, 0, 0.1)
+  })
+  charm(5.9, 2.15, 1.7, 1, (g) => {
+    bar(g, paper, 0, 0, 0.95, 0.68, 0, 0.08)
+    bar(g, wine, 0, 0.26, 0.95, 0.15, 0, 0.1)
+    for (let i = 0; i < 3; i++) bar(g, i === 2 ? apricot : steel, -0.25 + i * 0.25, -0.14 + i * 0.03, 0.14, 0.22 + i * 0.06, 0, 0.13)
+  })
+
+  const floods = root.querySelectorAll('.flood')
+  const panels = [...root.querySelectorAll('.panel')]
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const pointer = { x: 0, y: 0 }
   const look = { x: 0, y: 0 }
@@ -172,36 +230,75 @@ export function startStack(canvas, root) {
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, w < 900 ? 1.5 : 1.75))
     renderer.setSize(w, h, false)
     camera.aspect = w / h
-    const wide = w >= 900
-    camera.position.set(0, 6.6, wide ? 12.6 : clamp(11.2 / (w / h), 15, 27))
-    camera.position.y = camera.position.z * 0.52
-    camera.lookAt(0, 0, 0)
-    // Shift the model beside the text on wide screens, above it on phones
-    camera.setViewOffset(w, h, wide ? -w * 0.21 : 0, wide ? 0 : h * 0.185, w, h)
-    camera.updateProjectionMatrix()
     draw(0)
   }
 
   function draw(dt) {
-    const target = clamp(-root.getBoundingClientRect().top / vh, 0, 4)
+    const w = canvas.clientWidth
+    const wide = w >= 900
+    const target = clamp(-root.getBoundingClientRect().top / vh, 0, 5)
     at = at === null || reduced.matches ? target : at + (target - at) * (1 - Math.exp(-dt * 7))
     look.x += (pointer.x - look.x) * (1 - Math.exp(-dt * 4))
     look.y += (pointer.y - look.y) * (1 - Math.exp(-dt * 4))
     const t = clock
+    const intro = reduced.matches ? 1 : clamp(t / 1.5)
 
-    const open = ease(clamp(at / 0.85))
-    const gap = 0.74 + open * (camera.aspect < 1 ? 0.66 : 0.98)
-    const focus = clamp(at - 1, 0, 3)
-    const breathe = Math.sin(t * 0.9) * 0.035 * (1 - open)
+    // Stack: closed under her feet, then it opens layer by layer
+    const open = ease(clamp((at - 1) / 0.9))
+    const gap = 0.62 + open * (wide ? 1.1 : 0.85)
+    const top = 1.5 * gap
     plates.forEach((p, i) => {
-      const near = ease(clamp(1 - Math.abs(at - 1 - i) * 1.25))
-      p.position.y = (1.5 - i) * (gap + breathe)
-      p.position.z = near * 1.05
-      p.position.x = near * 0.25
+      const near = i ? ease(clamp(1 - Math.abs(at - 2 - i) * 1.25)) : 0
+      const arrive = 1 - ease(clamp(intro * 1.7 - (3 - i) * 0.16))
+      p.position.set(near * 0.25, (1.5 - i) * gap - arrive * 4, near * 1.05)
     })
-    stack.position.y = -(1.5 - focus) * gap * open * 0.86 - (1 - open) * 0.1
-    stack.rotation.y = -0.62 + at * 0.13 + look.x * 0.16 + Math.sin(t * 0.35) * 0.05
-    stack.rotation.x = look.y * 0.07
+    stack.rotation.y = track([-0.42, 0.34, -0.5, -0.38, -0.26, -0.14], at) + look.x * 0.1 + Math.sin(t * 0.35) * 0.03
+
+    // Avatar: turns with the scroll, always mostly towards the reader
+    const pop = clamp((intro - 0.45) / 0.55)
+    avatar.group.scale.setScalar(Math.max(0.001, 1 + 2.4 * (pop - 1) ** 3 + 1.4 * (pop - 1) ** 2))
+    avatar.group.rotation.y = -stack.rotation.y + track([-0.16, 0.2, -0.24, -0.2, 0, 0], at) + look.x * 0.14
+    avatar.update(t, look, reduced.matches)
+
+    // Camera
+    const layerY = (i) => (1.5 - i) * gap
+    const y = track([top + (wide ? 1.95 : 1.8), top + 2.95, top + (wide ? 1.45 : 2.0), layerY(1) + 0.1, layerY(2) + 0.1, layerY(3) + 0.2], at)
+    const pitch = track([0.13, 0.05, 0.36, 0.46, 0.46, 0.46], at)
+    const dist = track(wide ? [14.3, 9.2, 16.4, 13, 13, 13] : [19.5, 13.5, 25, 23, 23, 23], at)
+    camera.position.set(0, y + Math.sin(pitch) * dist, Math.cos(pitch) * dist)
+    camera.lookAt(0, y, 0)
+    const shiftX = wide ? track([0.22, -0.23, 0.21, 0.21, 0.21, 0.21], at) : 0
+    const shiftY = wide ? 0 : track([0.2, 0.2, 0.2, 0.19, 0.19, 0.19], at)
+    camera.aspect = w / vh
+    camera.setViewOffset(w, vh, -w * shiftX, vh * shiftY, w, vh)
+
+    // Colour floods out from behind her
+    const cx = shiftX * w
+    const cy = -shiftY * vh
+    const full = Math.max(w, vh) * 1.4
+    const disc = lerp(0, Math.min(w * 0.2, vh * 0.37) * (wide ? 1 : 1.75), ease(clamp(intro * 1.8)))
+    const r1 = lerp(disc, full, ease(clamp((at - 0.2) / 0.75)) ** 2)
+    const r2 = full * ease(clamp((at - 1.3) / 0.6)) ** 2
+    ;[r1, r2].forEach((r, i) => {
+      floods[i].style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px) scale(${(r / (Math.max(innerWidth, innerHeight) * 1.4)).toFixed(4)})`
+    })
+    panels.forEach((p, i) => {
+      p.style.opacity = i === 5 && at > 4.9 ? 1 : clamp(1 - (Math.abs(at - i) - 0.22) * 3.4).toFixed(3)
+    })
+    const tone = at < 1.6 && visible ? 'light' : 'dark'
+    if (document.documentElement.dataset.story !== tone) document.documentElement.dataset.story = tone
+
+    // Companions circle her, then drop into the stack as it opens
+    const leave = ease(clamp((at - 1.15) / 0.6))
+    const spread = track([1, 0.62, 0.4, 0.4, 0.4, 0.4], at)
+    orbit.visible = leave < 1
+    orbit.position.y = top
+    charms.forEach(({ g, angle, radius, y: cyy, size }, i) => {
+      const a = angle + stack.rotation.y * -0.5 + Math.sin(t * 0.3 + i) * 0.12 + at * 0.35
+      g.position.set(Math.cos(a) * radius * spread * (wide ? 1 : 0.82), lerp(cyy, 0, leave) + Math.sin(t * 0.9 + i * 1.9) * 0.1, Math.sin(a) * radius * 0.5 * spread)
+      g.rotation.set(0.12 + Math.sin(t * 0.6 + i) * 0.14 - look.y * 0.2, Math.sin(t * 0.45 + i * 2) * 0.4 + look.x * 0.4, Math.sin(t * 0.5 + i) * 0.08)
+      g.scale.setScalar(Math.max(0.001, size * (1 - leave) * ease(clamp(intro * 2.4 - 1.2 - i * 0.06))))
+    })
 
     bars.forEach((b, i) => {
       const h = 0.18 + (i / 6) * 0.3 + Math.sin(t * 1.1 + i * 0.9) * 0.07
@@ -244,6 +341,7 @@ export function startStack(canvas, root) {
   ro.observe(canvas)
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting
+    if (!visible) document.documentElement.dataset.story = 'dark'
     if (visible && !frame) {
       last = performance.now()
       frame = requestAnimationFrame(loop)
@@ -251,7 +349,7 @@ export function startStack(canvas, root) {
   })
   io.observe(root)
   addEventListener('pointermove', move, { passive: true })
-  canvas.classList.add('ready')
+  root.classList.add('live')
 
   return () => {
     visible = false
@@ -259,6 +357,9 @@ export function startStack(canvas, root) {
     ro.disconnect()
     io.disconnect()
     removeEventListener('pointermove', move)
+    delete document.documentElement.dataset.story
+    root.classList.remove('live')
+    avatar.dispose()
     disposables.forEach((d) => d.dispose())
     env.dispose()
     pmrem.dispose()

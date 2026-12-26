@@ -10,9 +10,10 @@ export default function Portfolio() {
       <header className="nav">
         <a className="nav-name" href="#top">Sweta Singh</a>
         <nav aria-label="Main">
+          <a href="#about">About</a>
+          <a className="wide-only" href="#skills">Skills</a>
           <a href="#work">Work</a>
           <a className="wide-only" href="#experience">Experience</a>
-          <a className="wide-only" href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
@@ -57,27 +58,15 @@ export default function Portfolio() {
           </div>
         </section>
 
-        <section id="about" className="about">
-          <div className="wrap about-grid">
-            <img src="/sweta-singh.jpg" width="1000" height="1491" alt="Sweta Singh" loading="lazy" />
-            <div>
-              <h2>I like turning messy requirements into something people can use.</h2>
-              <p>I work closely with clients, from the first conversation about what they need to the release. I care about code the next developer can follow, and about the person on the other side of the screen.</p>
-              <p>Along the way I’ve mentored four junior developers, led five-person cross-functional teams and run more than 25 technical interviews. I also contribute to the React Native community.</p>
-              <p>I have a B.Com from Delhi University and I’m based in Noida, India.</p>
-              <p className="about-links">
-                <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-                <a href={github} target="_blank" rel="noreferrer">GitHub</a>
-              </p>
-            </div>
-          </div>
-        </section>
-
         <section id="contact" className="contact">
           <div className="wrap contact-grid">
             <div>
               <h2>Tell me what you’re building</h2>
               <p>I’m available for freelance and contract work. A few lines about the project and your timeline is plenty to start.</p>
+              <div className="contact-person">
+                <img src="/sweta-singh.jpg" width="1000" height="1491" alt="Sweta Singh" loading="lazy" />
+                <p>I read every message myself and reply by email.</p>
+              </div>
               <a className="contact-mail" href={`mailto:${email}`}>{email}</a>
             </div>
             <ContactForm />
