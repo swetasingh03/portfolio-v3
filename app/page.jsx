@@ -65,7 +65,7 @@ export default function Portfolio() {
               <p>I’m available for freelance and contract work. A few lines about the project and your timeline is plenty to start.</p>
               <div className="contact-person">
                 <img src="/sweta-singh.jpg" width="1000" height="1491" alt="Sweta Singh" loading="lazy" />
-                <p>I read every message myself and reply by email.</p>
+                <p>Your message comes straight to my inbox.</p>
               </div>
               <a className="contact-mail" href={`mailto:${email}`}>{email}</a>
             </div>

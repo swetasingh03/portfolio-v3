@@ -262,7 +262,7 @@ export async function startStack(canvas, root, cancelled) {
 
     // Camera
     const layerY = (i) => (1.5 - i) * gap
-    const y = track([top + (wide ? 1.95 : 1.8), top + 2.95, top + (wide ? 1.45 : 2.0), layerY(1) + 0.1, layerY(2) + 0.1, layerY(3) + 0.2], at)
+    const y = track([top + (wide ? 1.95 : 2.55), top + 2.95, top + (wide ? 1.45 : 2.0), layerY(1) + 0.1, layerY(2) + 0.1, layerY(3) + 0.2], at)
     const pitch = track([0.13, 0.05, 0.36, 0.46, 0.46, 0.46], at)
     const dist = track(wide ? [14.3, 9.2, 16.4, 13, 13, 13] : [19.5, 13.5, 25, 23, 23, 23], at)
     camera.position.set(0, y + Math.sin(pitch) * dist, Math.cos(pitch) * dist)
@@ -290,7 +290,7 @@ export async function startStack(canvas, root, cancelled) {
 
     // Companions circle her, then drop into the stack as it opens
     const leave = ease(clamp((at - 1.15) / 0.6))
-    const spread = track([1, 0.62, 0.4, 0.4, 0.4, 0.4], at)
+    const spread = track([1, 0.56, 0.4, 0.4, 0.4, 0.4], at)
     orbit.visible = leave < 1
     orbit.position.y = top
     charms.forEach(({ g, angle, radius, y: cyy, size }, i) => {
