@@ -1,5 +1,5 @@
 import { siCss, siDocker, siExpress, siGit, siHtml5, siJavascript, siMongodb, siMysql, siNextdotjs, siNodedotjs, siPostgresql, siPrisma, siPython, siRazorpay, siReact, siReactquery, siRedis, siRedux, siSequelize, siStripe, siSubversion, siTailwindcss, siTypescript } from 'simple-icons'
-import { Boxes, Braces, Cloud, Database, FlaskConical, Gauge, Infinity as Loop, KeyRound, MonitorSmartphone, Plug, Radio, Wallet, Webhook, TestTubeDiagonal, MapPinned } from 'lucide-react'
+import { Boxes, Braces, ChartLine, Cloud, Database, FlaskConical, Gauge, Infinity as Loop, KeyRound, MonitorSmartphone, Plug, Radio, Wallet, Webhook, TestTubeDiagonal, MapPinned } from 'lucide-react'
 
 const brand = (icon, colour = `#${icon.hex}`) => (
   <svg viewBox="0 0 24 24" fill={colour} aria-hidden="true"><path d={icon.path} /></svg>
@@ -16,7 +16,7 @@ export const icons = {
   'Stripe': brand(siStripe, '#8a82ff'), 'Razorpay': brand(siRazorpay, '#4f8df5'), 'Orange Pay': plain(Wallet), 'Webhooks': plain(Webhook),
   'AWS': plain(Cloud), 'AWS S3': plain(Database), 'Docker': brand(siDocker),
   'Unit testing': plain(FlaskConical), 'Integration testing': plain(TestTubeDiagonal), 'CI/CD': plain(Loop), 'Git': brand(siGit), 'SVN': brand(siSubversion),
-  'Python': brand(siPython, '#4b8fce'), 'JWT': plain(KeyRound), 'MLS API': plain(MapPinned)
+  'Python': brand(siPython, '#4b8fce'), 'JWT': plain(KeyRound), 'MLS API': plain(MapPinned), 'Recharts': plain(ChartLine)
 }
 
 // Order matches GLYPHS in galaxyScene.js.

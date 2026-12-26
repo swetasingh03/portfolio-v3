@@ -52,7 +52,7 @@ export function GalaxyStory({ children }) {
             <h2>I turn <span className="spectrum">messy requirements</span> into products <span className="spectrum">people can use.</span></h2>
             <p>I work closely with clients, from the first conversation about what they need to the release. <span className="long">I care about code the next developer can follow, and about the person on the other side of the screen.</span></p>
             <dl>
-              {[['10', 'products worked on'], ['25+', 'technical interviews joined'], ['4', 'junior developers mentored']].map(([n, l]) => (
+              {[['12', 'products worked on'], ['25+', 'technical interviews joined'], ['4', 'junior developers mentored']].map(([n, l]) => (
                 <div key={l}><dt>{l}</dt><dd>{n}</dd></div>
               ))}
             </dl>

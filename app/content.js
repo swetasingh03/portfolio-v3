@@ -23,6 +23,20 @@ export const featured = [
     text: 'A weekly quiz competition with paid entry, built end to end.',
     points: ['Paid participation through integrated payment gateways', 'Backend logic for quiz flow and user access', 'Transaction validation before entry'],
     tools: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'MongoDB']
+  },
+  {
+    name: 'Pulse', kind: 'Service health dashboard', url: 'https://pulse-sweta03.vercel.app/', tone: 'mist',
+    image: '/project-media/pulse.webp', w: 1200, h: 755, alt: 'Pulse dashboard with request, error rate and latency charts for eight services',
+    text: 'Shows which service needs attention first, then lets you trace its errors, latency, traffic and cost day by day. Runs on a sample data set.',
+    points: ['Flags the biggest rise in error rate', 'Filters by service and date, with shareable links', 'Search, sorting and CSV export', 'Light and dark themes'],
+    tools: ['React.js', 'JavaScript', 'Node.js', 'Recharts']
+  },
+  {
+    name: 'Morning Brief', kind: 'Stock watchlist and daily brief', url: 'https://mini-morning-brief-seven.vercel.app/', tone: 'night',
+    image: '/project-media/morning-brief.webp', w: 1200, h: 755, alt: 'Morning Brief dashboard with daily price moves and flag distribution',
+    text: 'A daily summary of the stocks you follow, with unusual moves flagged and sorted to the top. Uses fictional sample stocks.',
+    points: ['Flags large moves, volume spikes and 20-day highs', 'Watchlist saved through a REST API', 'CSV import job with a PostgreSQL store', 'Runs in Docker, with tests for the calculations'],
+    tools: ['React.js', 'TypeScript', 'Node.js', 'Express.js', 'PostgreSQL', 'Docker']
   }
 ]
 

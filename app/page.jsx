@@ -40,7 +40,7 @@ export default function Portfolio() {
         <section id="work" className="work">
           <div className="wrap work-head">
             <h2>Products <span className="spectrum">I’ve helped build</span></h2>
-            <p>Ten products across sports, property, commerce and education. Three in detail, seven more below.</p>
+            <p>Twelve products across sports, property, commerce, education and data dashboards. Five in detail, seven more below.</p>
           </div>
           <ProjectDeck projects={featured} />
           <div className="wrap more">
