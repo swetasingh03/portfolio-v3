@@ -1,2 +1,1 @@
-{"name":"sweta-portfolio","private":true,"scripts":{"build":"next build --webpack","start":"next start","dev":"next dev"},"dependencies":{"next":"16.3.4","react":"19.3.0","react-dom":"19.3.0"}}
-
+{"name":"sweta-portfolio","private":true,"scripts":{"build":"next build --webpack","start":"next start","dev":"next dev"},"dependencies":{"@fontsource-variable/mona-sans":"^6.0.0","next":"16.3.4","react":"19.3.0","react-dom":"19.3.0","three":"^0.180.0"}}

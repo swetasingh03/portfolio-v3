@@ -1,24 +1,97 @@
-import {Header,Contact} from './Client'
-import {More} from './Sections'
-import {MobileStudio,Blogs} from './Showcase'
-import {Journey,Capabilities,Delivery,MotionReveal} from './Journey'
-import {ProjectWorlds,Objective,Technology} from './Cinematic'
-import {AvatarHero,AvatarAbout} from './AvatarExperience'
-const unsortedWorks=[
-{ name:'Besein Sports', type:'Sports technology · AI', tech:['Next.js','Node.js','Express.js','JWT','AWS S3','Python integration','Stripe'], url:'https://www.beseinsports.com/', theme:'sports', desc:'A talent discovery platform connecting football players, scouts and clubs. Players showcase their abilities through match videos, while recruiters use dedicated search and review workflows to discover talent.', features:['Role-based dashboards for players, scouts and clubs','Video uploads to AWS S3 and AI-assisted skill insights','Authenticated access and Stripe subscription flows'], outcome:'One connected experience for player visibility and recruitment.' },
-{ name:'Zien AI', type:'Real estate · Data platforms', tech:['MLS API','Map-based search','Live data synchronization'], url:'https://zien.ai/', theme:'property', desc:'A real-estate intelligence ecosystem combining property data, discovery, analytics and agent workflows. My featured work focuses on map search, listing synchronization and agent activity views.', features:['Interactive map search with property filters','Live listing synchronization and lazy loading','Agent-facing analytics and activity views'], outcome:'A searchable, data-rich property experience.' },
-{ name:'Answer & Win', type:'Online competition', tech:['Session management','Payment integration','Transaction validation'], url:'https://www.answerandwin.co.uk/', theme:'quiz', desc:'An online quiz competition platform with secure participant access and a paid entry journey, where transactions are validated before participation.', features:['Payment-based competition entry','Secure participant sessions','Transaction checks across the entry flow'], outcome:'A consistent journey from entry to participation.' },
-{ name:'Sherpa Sports AI', type:'Sports technology', url:'http://sherpasports.ai/', theme:'fitness', desc:'A sports intelligence platform bringing scouting, recruiting, athlete contracts, financial operations and insights into one connected experience.', features:['Scouting and recruiting workflows','Sports contracts and operations','Data-driven reporting and insights'], outcome:'A digital experience tailored to the sports domain.' },
-{ name:'Strategic Softflow', type:'E-commerce', url:'https://strategicsoftflow.com/', theme:'shop', desc:'An e-commerce storefront designed around the shopping journey, from discovering products through browsing a retail catalogue.', features:['Online retail storefront','Product browsing and discovery'], outcome:'An accessible digital catalogue and shopping experience.' },
-{ name:'JustHung – Time Capsule', type:'Art marketplace', url:'https://justhung.com/timecapsule/bluerain/', theme:'art', desc:'An interactive virtual exhibition platform where visitors explore gallery archives, discover individual artworks and find inquiry or purchase options.', features:['Virtual exhibition and archive discovery','Interactive artwork details','Inquiry and purchase options'], outcome:'A gallery-inspired experience for art buyers.' },
-{ name:'Viddhyaa', type:'Education', url:'https://viddhyaa.codesmile.in/', theme:'learn', desc:'A tutor and learning platform focused on digital experiences for students and teachers.', features:['Student and tutor-focused workflows','Online learning platform'], outcome:'A digital environment for education and tutoring.' },
-{ name:'Bunchy', type:'Community', url:'https://bunchy.io/login', theme:'social', desc:'A hobby-focused community application that brings people together around shared interests and social experiences.', features:['Interest-based community experience','Social application around shared hobbies'], outcome:'A discovery and connection experience for members.' },
-{ name:'Fast Printer', type:'Print commerce', url:'https://fastprinter.codesmile.in/products/?id=prod_1788256807425', theme:'print', desc:'An online print-shopping application with a library-style catalogue for banners, books and posters.', features:['Browse a range of print products','Library-style catalogue and online shopping'], outcome:'A straightforward way to explore and shop print products.' }
-,{name:'World2Door',type:'Logistics · Global commerce',url:'https://www.world2door.com/',theme:'logistics',desc:'A cross-border commerce and logistics ecosystem connecting retailers, businesses and customers through freight technology and global retail infrastructure.',features:['Freight technology and cross-border retail','Shipping modes, freight rates and export documentation','International logistics and cargo services'],outcome:'A platform focused on making international commerce easier.'}
-]
-const order=['property','sports','fitness','shop','art','learn','social','print','logistics','quiz']
-const works=order.map(theme=>unsortedWorks.find(w=>w.theme===theme))
-export default function Portfolio(){
- return <><Header/><main>
- <MotionReveal/><AvatarHero/><ProjectWorlds works={works}/><Capabilities/><AvatarAbout/><Journey/><Objective/><Delivery/><Technology/><MobileStudio/><More/><Blogs/><Contact/></main><footer><b>Sweta Singh · India</b><a href="https://www.linkedin.com/in/sweta-singh-0b91781bb/">LinkedIn ↗</a><a href="https://github.com/swetasingh03">GitHub ↗</a><a href="#">Back to top ↑</a></footer></>
+import { StackStory } from './StackStory'
+import { ProjectDeck } from './ProjectDeck'
+import { ContactForm } from './ContactForm'
+import { email, featured, github, jobs, layers, linkedin, more } from './content'
+
+export default function Portfolio() {
+  return (
+    <>
+      <a className="skip" href="#work">Skip to projects</a>
+      <header className="nav">
+        <a className="nav-name" href="#top">Sweta Singh</a>
+        <nav aria-label="Main">
+          <a href="#work">Work</a>
+          <a className="wide-only" href="#experience">Experience</a>
+          <a className="wide-only" href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+      <main id="top">
+        <StackStory layers={layers} />
+
+        <section id="work" className="work">
+          <div className="wrap work-head">
+            <h2>Products I’ve helped build</h2>
+            <p>Ten products across sports, property, commerce and education. Four in detail, six more below.</p>
+          </div>
+          <ProjectDeck projects={featured} />
+          <div className="wrap more">
+            <h3>More projects</h3>
+            <ul>
+              {more.map((p) => (
+                <li key={p.name}>
+                  <a href={p.url} target="_blank" rel="noreferrer">
+                    <strong>{p.name}</strong>
+                    <span>{p.text}</span>
+                    <em>Open site</em>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="experience" className="experience">
+          <div className="wrap">
+            <h2>Experience</h2>
+            {jobs.map((j) => (
+              <article key={j.company} className="job">
+                <div>
+                  <h3>{j.role}</h3>
+                  <p className="job-company">{j.company}</p>
+                  <p className="job-when">{j.when}</p>
+                </div>
+                <ul>{j.points.map((p) => <li key={p}>{p}</li>)}</ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="about" className="about">
+          <div className="wrap about-grid">
+            <img src="/sweta-singh.jpg" width="1000" height="1491" alt="Sweta Singh" loading="lazy" />
+            <div>
+              <h2>I like turning messy requirements into something people can use.</h2>
+              <p>I work closely with clients, from the first conversation about what they need to the release. I care about code the next developer can follow, and about the person on the other side of the screen.</p>
+              <p>Along the way I’ve mentored four junior developers, led five-person cross-functional teams and run more than 25 technical interviews. I also contribute to the React Native community.</p>
+              <p>I have a B.Com from Delhi University and I’m based in Noida, India.</p>
+              <p className="about-links">
+                <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+                <a href={github} target="_blank" rel="noreferrer">GitHub</a>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="contact">
+          <div className="wrap contact-grid">
+            <div>
+              <h2>Tell me what you’re building</h2>
+              <p>I’m available for freelance and contract work. A few lines about the project and your timeline is plenty to start.</p>
+              <a className="contact-mail" href={`mailto:${email}`}>{email}</a>
+            </div>
+            <ContactForm />
+          </div>
+        </section>
+      </main>
+      <footer className="wrap foot">
+        <span>Sweta Singh, Noida, India</span>
+        <span>
+          <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href={github} target="_blank" rel="noreferrer">GitHub</a>
+          <a href="#top">Back to top</a>
+        </span>
+      </footer>
+    </>
+  )
 }

@@ -1,9 +1,17 @@
+import '@fontsource-variable/mona-sans/wdth.css'
 import './globals.css'
-export const metadata = {
- title: 'Sweta Singh — Full-Stack Developer & Digital Product Partner',
- description: 'Explore Sweta Singh’s developer journey and portfolio: web, mobile, custom software, APIs, AI and automation for founders and agencies.'
-}
-export default function Layout({children}) {
- return <html lang="en"><body>{children}</body></html>
-}
 
+const title = 'Sweta Singh, full-stack developer'
+const description =
+  'Full-stack developer in Noida, India. I build web products with React, Next.js and Node.js, from the interface down to the database.'
+
+export const metadata = { title, description, openGraph: { title, description, type: 'website' }, twitter: { card: 'summary_large_image' } }
+export const viewport = { themeColor: '#430c22' }
+
+export default function Layout({ children }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  )
+}
