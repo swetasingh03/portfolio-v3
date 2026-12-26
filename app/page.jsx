@@ -43,7 +43,7 @@ export default function Portfolio() {
           <div className="wrap">
             <div className="work-head">
               <h2>Software and apps <span className="spectrum">I can build for you</span></h2>
-              <p>I take on freelance and contract projects for startups, agencies and businesses. I handle the whole product and choose the technology that suits it.</p>
+              <p>I work with companies, startups, agencies and individuals. I handle the whole product and choose the technology that suits it.</p>
             </div>
             <dl className="service-list">
               {services.map((s) => (
@@ -94,8 +94,8 @@ export default function Portfolio() {
         <section id="contact" className="contact">
           <div className="wrap contact-grid">
             <div>
-              <h2>Hire a freelance software developer</h2>
-              <p>I’m available for freelance and contract work on web apps, mobile apps, SaaS and CRM, working remotely from India. A few lines about the project and your timeline is plenty to start.</p>
+              <h2>Hire a software developer</h2>
+              <p>Anyone can hire me, for a single project or to join a team. I build web apps, mobile apps, SaaS and CRM, and work remotely from India. A few lines about what you need is plenty to start.</p>
               <address>
                 <a className="contact-mail" href={`tel:${phone.replaceAll(' ', '')}`}>{phone}</a>
                 <a className="contact-mail" href={`mailto:${email}`}>{email}</a>
@@ -106,7 +106,7 @@ export default function Portfolio() {
         </section>
       </main>
       <footer className="wrap foot">
-        <span>Sweta Singh, freelance software developer in Noida, India</span>
+        <span>Sweta Singh, software developer in Noida, India</span>
         <span>
           <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           <a href={github} target="_blank" rel="noreferrer">GitHub</a>

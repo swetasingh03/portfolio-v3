@@ -3,9 +3,9 @@ import { services } from './services'
 import { skillGroups } from './skills'
 
 export const site = 'https://swetasingh.vercel.app'
-export const title = 'Sweta Singh | Freelance Software Developer: Web, App, SaaS, CRM'
+export const title = 'Sweta Singh | Software Developer for Web, Apps, SaaS and CRM'
 export const description =
-  'Hire Sweta Singh, a freelance software developer in India with 4.5+ years of experience. Web apps, mobile apps, SaaS, CRM, e-commerce and dashboards.'
+  'Hire Sweta Singh, a software developer in India with 4.5+ years of experience. Web apps, mobile apps, SaaS, CRM, e-commerce and dashboards.'
 
 // Tells search engines who this page is about and what she offers.
 export const structuredData = {
@@ -15,7 +15,7 @@ export const structuredData = {
     { '@type': 'ProfilePage', '@id': `${site}/#page`, url: site, name: title, description, isPartOf: { '@id': `${site}/#website` }, mainEntity: { '@id': `${site}/#person` } },
     {
       '@type': 'Person', '@id': `${site}/#person`, name: 'Sweta Singh', url: site, image: `${site}/sweta-portrait.webp`, email: `mailto:${email}`,
-      telephone: phone.replaceAll(' ', ''), jobTitle: 'Freelance Software Developer', description,
+      telephone: phone.replaceAll(' ', ''), jobTitle: 'Software Developer', description,
       address: { '@type': 'PostalAddress', addressLocality: 'Noida', addressRegion: 'Uttar Pradesh', addressCountry: 'IN' },
       worksFor: { '@type': 'Organization', name: 'Isynbus Technologies' },
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Delhi University' },
