@@ -9,7 +9,7 @@ export function ProjectDeck({ projects }) {
 
   useEffect(() => {
     const cards = [...root.current.children]
-    const mode = matchMedia('(min-width: 900px) and (min-height: 740px) and (prefers-reduced-motion: no-preference)')
+    const mode = matchMedia('(min-width: 900px) and (min-height: 810px) and (prefers-reduced-motion: no-preference)')
     let frame = 0
     const update = () => {
       frame = 0
@@ -46,7 +46,7 @@ export function ProjectDeck({ projects }) {
               <p>{p.text}</p>
               <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
               <div className="card-tools">{p.tools.map((t) => <Skill key={t} name={t} />)}</div>
-              <a className="button" href={p.url} target="_blank" rel="noreferrer">Visit {p.name}</a>
+              <a className="button" href={p.url} target="_blank" rel="noreferrer">{p.demo ? 'Open the demo' : `Visit ${p.name}`}</a>
             </div>
             <div className="card-media">
               <div className="planet">

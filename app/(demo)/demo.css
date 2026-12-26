@@ -1,0 +1,47 @@
+/* Shared parts of the demo apps. Each app sets its own colours, type and corners. */
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; -webkit-font-smoothing: antialiased; }
+ul, ol { list-style: none; padding: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.app { --radius: 6px; min-height: 100vh; background: var(--bg); color: var(--ink); font-size: 0.97rem; line-height: 1.5; }
+.app h1, .app h2, .app h3 { line-height: 1.2; text-wrap: balance; }
+.app :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+.demo-bar { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; align-items: center; padding: 0.45rem var(--pad); background: #17131f; color: #fff; font-size: 0.88rem; }
+.demo-bar span { flex: 1 1 16rem; }
+.demo-bar a, .demo-bar button { min-height: 2rem; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; color: #ffc46f; text-decoration: underline; text-underline-offset: 0.2em; }
+.app { --pad: clamp(1rem, 3vw, 2.25rem); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.6rem; padding: 0.4rem 1rem; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; transition: filter 0.15s, background-color 0.15s; }
+.btn:hover { filter: brightness(1.12); }
+.btn.quiet { background: var(--panel); color: var(--ink); border-color: var(--edge); }
+.btn.quiet:hover { filter: none; background: var(--soft); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; filter: none; }
+.btn svg, .icon { width: 1.15em; height: 1.15em; flex: none; }
+.link { border: 0; background: none; padding: 0.3rem 0; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.field { display: grid; gap: 0.3rem; font-weight: 600; min-width: 0; }
+.field small { font-weight: 400; color: var(--dim); font-size: 0.88rem; }
+.field input, .field select, .field textarea, .bare { width: 100%; min-height: 2.6rem; padding: 0.45rem 0.7rem; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--panel); color: var(--ink); font-weight: 400; font-size: 1rem; }
+.field textarea { resize: vertical; line-height: 1.5; }
+.row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.row.end { align-items: flex-end; }
+.grow { flex: 1 1 9rem; }
+.stack { display: grid; gap: 0.9rem; align-content: start; }
+.dim { color: var(--dim); }
+.num { font-variant-numeric: tabular-nums; }
+.error { color: var(--bad); font-weight: 600; }
+.choice { display: inline-flex; border: 1px solid var(--edge); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
+.choice button { min-height: 2.3rem; padding: 0 0.8rem; border: 0; background: none; }
+.choice button + button { border-left: 1px solid var(--edge); }
+.choice button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.choice button:focus-visible { outline-offset: -3px; }
+.toast { position: fixed; z-index: 60; left: 50%; bottom: 1.25rem; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 2rem); padding: 0.75rem 1.1rem; border-radius: var(--radius); background: #17131f; color: #fff; }
+.toast:empty { display: none; }
+.app dialog { margin: auto; width: min(38rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; padding: 1.4rem; border: 1px solid var(--edge); border-radius: calc(var(--radius) * 1.5); background: var(--panel); color: var(--ink); }
+.app dialog::backdrop { background: rgb(15 10 20 / 0.55); }
+.dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.close { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--panel); flex: none; }
+.loading { padding: 4rem var(--pad); color: var(--dim); }
+.empty { padding: 1.6rem 1rem; color: var(--dim); text-align: center; }
+@media (prefers-reduced-motion: reduce) { .app * { transition: none !important; animation: none !important; } }
+@media print { .demo-bar, .toast { display: none; } }

@@ -1,9 +1,9 @@
-import { GalaxyStory } from './GalaxyStory'
-import { ProjectDeck } from './ProjectDeck'
-import { ContactForm } from './ContactForm'
-import { Skill, skillGroups } from './skills'
-import { services } from './services'
-import { email, featured, github, jobs, linkedin, more, phone } from './content'
+import { GalaxyStory } from '../GalaxyStory'
+import { ProjectDeck } from '../ProjectDeck'
+import { ContactForm } from '../ContactForm'
+import { Skill, skillGroups } from '../skills'
+import { services } from '../services'
+import { email, featured, github, jobs, linkedin, more, phone } from '../content'
 
 export default function Portfolio() {
   return (
@@ -56,7 +56,7 @@ export default function Portfolio() {
         <section id="work" className="work">
           <div className="wrap work-head">
             <h2>SaaS, CRM and web app projects <span className="spectrum">I’ve helped build</span></h2>
-            <p>Twelve products across sports, real estate, e-commerce, education and data dashboards. Five in detail, seven more below.</p>
+            <p>Twelve products across sports, real estate, e-commerce, education and data dashboards, plus three demo projects of my own. Eight in detail, seven more below.</p>
           </div>
           <ProjectDeck projects={featured} />
           <div className="wrap more">

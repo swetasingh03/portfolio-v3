@@ -156,7 +156,7 @@ form .button { justify-self: start; }
   .job { grid-template-columns: 1fr 1.5fr; }
   .contact-grid { grid-template-columns: 1.1fr 1fr; gap: clamp(3rem, 7vw, 7rem); }
 }
-@media (min-width: 900px) and (min-height: 740px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 900px) and (min-height: 810px) and (prefers-reduced-motion: no-preference) {
   .deck-slot { position: sticky; top: 5rem; height: calc(100vh - 6rem); max-height: 50rem; min-height: 41rem; margin-bottom: 1.5rem; perspective: 1600px; }
   .card { height: 100%; margin: 0; transform-origin: 50% 0; transform: rotateX(calc(var(--covered, 0) * -7deg)) scale(calc(1 - var(--covered, 0) * 0.08)); will-change: transform; }
   .planet { position: relative; width: 100%; max-width: 40rem; aspect-ratio: 600 / 460; display: grid; place-items: center; }

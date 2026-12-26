@@ -3,6 +3,8 @@ export const phone = '+91 93196 14264'
 export const linkedin = 'https://www.linkedin.com/in/sweta-singh-0b91781bb'
 export const github = 'https://github.com/swetasingh03'
 
+const demo = (name) => `https://swetasingh.vercel.app/demo/${name}`
+
 export const featured = [
   {
     name: 'Besein Sports', kind: 'AI-powered SaaS platform for football talent', url: 'https://www.beseinsports.com/', tone: 'night',
@@ -26,14 +28,35 @@ export const featured = [
     tools: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'MongoDB']
   },
   {
-    name: 'Pulse', kind: 'React analytics dashboard for service health', url: 'https://pulse-sweta03.vercel.app/', tone: 'mist',
+    name: 'Enquiry Flow', kind: 'Demo project: workflow automation for customer enquiries', url: demo('enquiry-flow'), demo: true, tone: 'mist',
+    image: '/project-media/enquiry-flow.webp', w: 1200, h: 755, alt: 'Enquiry Flow running six steps on a new customer enquiry',
+    text: 'A customer writes in, and the workflow reads the message, picks a teammate, saves the lead and prepares the reply.',
+    points: ['Understands English and Hinglish using word rules, ready for an AI model', 'Steps you can edit, reorder and switch off', 'Replies wait for approval before they go', 'A failed step can be fixed and continued'],
+    tools: ['React.js', 'Next.js', 'JavaScript', 'State management', 'Unit testing']
+  },
+  {
+    name: 'Baaki', kind: 'Demo project: payment recovery for small businesses', url: demo('payment-recovery'), demo: true, tone: 'night',
+    image: '/project-media/baaki.webp', w: 1200, h: 755, alt: 'Baaki ledger showing late invoices, days late and interest owed',
+    text: 'Shows who owes money, how late they are, and the interest due under India’s 45-day payment rule for small suppliers.',
+    points: ['Month by month interest with a printable statement', 'Reminders in English and Hinglish that match the delay', 'Part payments, promised dates and CSV export'],
+    tools: ['React.js', 'Next.js', 'JavaScript', 'Responsive design', 'Unit testing']
+  },
+  {
+    name: 'Privacy Desk', kind: 'Demo project: customer data requests and consent', url: demo('privacy-desk'), demo: true, tone: 'mist',
+    image: '/project-media/privacy-desk.webp', w: 1200, h: 755, alt: 'Privacy Desk with open data requests placed by days left',
+    text: 'Helps a business answer data requests on time under India’s new DPDP privacy rules.',
+    points: ['Requests placed on a line by the days they have left', 'Deletion only after the identity check, with a record of what was kept', 'Consent history, 72-hour breach clock and activity log'],
+    tools: ['React.js', 'Next.js', 'JavaScript', 'Responsive design', 'Unit testing']
+  },
+  {
+    name: 'Pulse', kind: 'React analytics dashboard for service health', url: 'https://pulse-sweta03.vercel.app/', tone: 'night',
     image: '/project-media/pulse.webp', w: 1200, h: 755, alt: 'Pulse dashboard with request, error rate and latency charts for eight services',
     text: 'Shows which service needs attention first, then lets you trace its errors, latency, traffic and cost day by day. Runs on a sample data set.',
     points: ['Flags the biggest rise in error rate', 'Filters by service and date, with shareable links', 'Search, sorting and CSV export', 'Light and dark themes'],
     tools: ['React.js', 'JavaScript', 'Node.js', 'Recharts']
   },
   {
-    name: 'Morning Brief', kind: 'Stock market dashboard and watchlist', url: 'https://mini-morning-brief-seven.vercel.app/', tone: 'night',
+    name: 'Morning Brief', kind: 'Stock market dashboard and watchlist', url: 'https://mini-morning-brief-seven.vercel.app/', tone: 'mist',
     image: '/project-media/morning-brief.webp', w: 1200, h: 755, alt: 'Morning Brief dashboard with daily price moves and flag distribution',
     text: 'A daily summary of the stocks you follow, with unusual moves flagged and sorted to the top. Uses fictional sample stocks.',
     points: ['Flags large moves, volume spikes and 20-day highs', 'Watchlist saved through a REST API', 'CSV import job with a PostgreSQL store', 'Runs in Docker, with tests for the calculations'],

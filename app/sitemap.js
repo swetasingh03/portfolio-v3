@@ -1,5 +1,10 @@
+import { featured } from './content'
 import { site } from './seo'
 
 export default function sitemap() {
-  return [{ url: site, lastModified: new Date(), images: [`${site}/sweta-portrait.webp`] }]
+  const lastModified = new Date()
+  return [
+    { url: site, lastModified, images: [`${site}/sweta-portrait.webp`] },
+    ...featured.filter((p) => p.demo).map((p) => ({ url: p.url, lastModified, images: [`${site}${p.image}`] }))
+  ]
 }

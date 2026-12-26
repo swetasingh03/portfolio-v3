@@ -1,6 +1,6 @@
 import '@fontsource-variable/mona-sans/wdth.css'
-import './globals.css'
-import { description, site, structuredData, title } from './seo'
+import '../globals.css'
+import { description, site, structuredData, title } from '../seo'
 
 export const metadata = {
   metadataBase: new URL(site),
