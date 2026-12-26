@@ -8,7 +8,7 @@ const line=(c,pts,col,w)=>{c.lineCap='round';c.lineJoin='round';path(c,p=>{p.mov
 const box=(c,x,y,w,h,r,col)=>path(c,p=>p.roundRect(x,y,w,h,r),col)
 const grad=(c,x,y,x2,y2,...colors)=>{const g=c.createLinearGradient(x,y,x2,y2);colors.forEach((a,i)=>g.addColorStop(i/(colors.length-1),a));return g}
 const glow=(c,x,y,r,col)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');ellipse(c,x,y,r,r,g)}
-const skin='#e9a97e', dark='#271e25', burg='#713047'
+const skin='#dba07a', dark='#271e25', burg='#713047'
 function face(c,x,y,scale,t,look=[0,0],speaking=false){c.save();c.translate(x,y);c.scale(scale,scale);const [lx,ly]=look;c.rotate(lx*.075);c.translate(lx*4,ly*3)
  // layered flowing hair, warm highlights and a softly shaded face
  path(c,p=>{p.moveTo(-92,8);p.bezierCurveTo(-108,-95,-69,-143,0,-142);p.bezierCurveTo(76,-145,112,-95,97,12);p.bezierCurveTo(98,75,115,127,85,171);p.bezierCurveTo(44,154,18,139,-14,153);p.bezierCurveTo(-55,174,-111,164,-108,120);p.bezierCurveTo(-88,67,-99,43,-92,8)},grad(c,-100,-70,100,140,'#160e17','#49303a','#20151d'))
@@ -33,13 +33,48 @@ function face(c,x,y,scale,t,look=[0,0],speaking=false){c.save();c.translate(x,y)
  path(c,p=>{p.moveTo(25,-122);p.bezierCurveTo(82,-101,92,-56,84,-11);p.bezierCurveTo(72,63,103,109,86,142)},null,'#90605064',3)
  ellipse(c,-73,28,4,6,'#f4d195');ellipse(c,73,28,4,6,'#f4d195');c.restore()
 }
-function actor(c,x,y,s,t,{mode='idle',look=[0,0],speak=false,hero=false,tone=burg}={}){
+function drawPortrait(c,image,x,y,s,t,look,speak){
+ if(!image?.complete||!image.naturalWidth){face(c,x,y,s,t,look,speak);return}
+ // The portrait is generated directly from Sweta's supplied photograph.
+ // All feature coordinates are normalized to the source image, then transformed together.
+ c.save();c.translate(x,y);c.scale(s,s);const [lx,ly]=look;c.translate(lx*3,ly*2);c.rotate(lx*.038+Math.sin(t*.72)*.012)
+ c.translate(-166,-146);c.scale(.256,.256)
+ const W=1290,H=1219
+ c.drawImage(image,0,0,W,H)
+ const blinkTime=t%5.9,blink=blinkTime>5.72?Math.max(.08,Math.abs(blinkTime-5.81)*11):1
+ // Reuse the photograph-inspired iris textures and the natural eyelid outlines.
+ const eyes=[
+  {x:554,y:432,left:501,right:609,top:411,bottom:451,rx:18,ry:18},
+  {x:740,y:418,left:688,right:793,top:395,bottom:440,rx:19,ry:19}
+ ]
+ for(const e of eyes){
+ const motion=Math.abs(lx)+Math.abs(ly)
+ if(motion<.035&&blink>.99)continue
+ c.save();path(c,p=>{p.moveTo(e.left,e.y+1);p.quadraticCurveTo(e.x-9,e.top-6,e.right,e.y-2);p.quadraticCurveTo(e.x+6,e.bottom+3,e.left,e.y+1);p.closePath()});c.clip()
+ if(blink<.7){c.fillStyle=grad(c,e.x,e.top,e.x,e.bottom,'#bc7b60','#e6aa88');c.fillRect(e.left,e.top-4,e.right-e.left,e.bottom-e.top+8);line(c,[[e.left,e.y],[e.x,e.y+3],[e.right,e.y-2]],'#624232',3)}
+ else{
+ c.fillStyle=grad(c,e.x,e.top,e.x,e.bottom,'#9c806d','#f5eedf','#e5c5b6');c.fillRect(e.left,e.top-4,e.right-e.left,e.bottom-e.top+8);
+ const ix=e.x+lx*11,iy=e.y+ly*5
+ c.save();path(c,p=>p.ellipse(ix,iy,e.rx,e.ry,0,0,TAU));c.clip()
+ c.drawImage(image,(e.x-e.rx)*image.naturalWidth/W,(e.y-e.ry)*image.naturalHeight/H,e.rx*2*image.naturalWidth/W,e.ry*2*image.naturalHeight/H,ix-e.rx,iy-e.ry,e.rx*2,e.ry*2);c.restore()
+ path(c,p=>{p.moveTo(e.left,e.y+1);p.quadraticCurveTo(e.x-9,e.top-6,e.right,e.y-2)},null,'#5e3a30',3)
+ }c.restore()
+ }
+ // Small variable mouth shapes create a silent conversational expression without audio.
+ if(speak){
+ const open=(Math.sin(t*17)+1)/2*(.65+.35*Math.sin(t*2.6)),v=4+open*13
+ path(c,p=>{p.moveTo(589,608);p.bezierCurveTo(625,602,689,611,741,601);p.bezierCurveTo(706,610+v,628,612+v,589,608)},'#743a3a')
+ if(open>.48)path(c,p=>{p.moveTo(611,608);p.quadraticCurveTo(657,605,716,607);p.quadraticCurveTo(660,613+v*.2,611,608)},'#f5dfc8')
+ }
+ c.restore()
+}
+function actor(c,x,y,s,t,{mode='idle',look=[0,0],speak=false,hero=false,tone=burg,portrait=null,gesture=0}={}){
  c.save();c.translate(x,y);c.scale(s,s)
  const walk=mode==='walk',sit=mode==='type'||mode==='eat'||mode==='read', step=Math.sin(t*7.3), bob=walk?Math.abs(step)*-7:Math.sin(t*2)*2
  c.translate(0,bob)
  if(!hero){ellipse(c,0,266,70,12,'#0004');for(const side of [-1,1]){const stride=walk?side*step*44:0;const hip=side*27;let knee=[hip+stride*.5,sit?147:175], foot=[hip+stride,sit?190:252];line(c,[[hip,103],knee,foot],tone,37);line(c,[[hip+5,115],[knee[0]+4,knee[1]]],'#a45969',3);box(c,foot[0]-16,foot[1]-5,42,18,9,'#29232b')}}
  // jacket silhouette
- path(c,p=>{p.moveTo(-19,20);p.bezierCurveTo(-54,16,-96,25,-99,68);p.lineTo(-82,135);p.quadraticCurveTo(-12,155,81,135);p.lineTo(98,63);p.bezierCurveTo(96,31,50,16,19,20);p.closePath()},grad(c,-95,20,95,152,'#a04b61',tone,'#402135'))
+ path(c,p=>{p.moveTo(-19,20);p.bezierCurveTo(-54,16,-96,25,-99,68);p.lineTo(-82,135);p.quadraticCurveTo(-12,155,81,135);p.lineTo(98,63);p.bezierCurveTo(96,31,50,16,19,20);p.closePath()},grad(c,-95,20,95,152,'#a35764',tone,'#3e1c2b'))
  path(c,p=>{p.moveTo(-24,24);p.quadraticCurveTo(0,38,25,23);p.lineTo(33,118);p.lineTo(-29,118);p.closePath()},grad(c,-33,20,33,110,'#fff6e5','#d6c4ba'))
  path(c,p=>{p.moveTo(-25,21);p.lineTo(-57,28);p.lineTo(-42,54);p.lineTo(-56,63);p.lineTo(-31,104);p.closePath()},'#a65367')
  path(c,p=>{p.moveTo(25,22);p.lineTo(58,28);p.lineTo(42,55);p.lineTo(55,64);p.lineTo(31,105);p.closePath()},'#a65367')
@@ -51,35 +86,39 @@ function actor(c,x,y,s,t,{mode='idle',look=[0,0],speak=false,hero=false,tone=bur
  if(mode==='type'){elbow=[side*88,100];hand=[side*25+Math.sin(t*11+side)*8,122+Math.sin(t*12+side)*4]}
  if(mode==='eat'&&side===1){elbow=[94,90];hand=[35,Math.sin(t*2)*22+43]}
  if(mode==='read'){elbow=[side*85,100];hand=[side*33,95]}
- line(c,[shoulder,elbow,hand],tone,32);line(c,[shoulder,elbow], '#b25f7255',4);ellipse(c,...hand,13,14,skin)
+ if(mode==='present'){const emphasis=(Math.sin(t*1.65+side*1.8)+1)/2;const lift=(gesture+side)%2===0?emphasis:emphasis*.72;elbow=[side*(92+lift*13),92-lift*12];hand=[side*(78+lift*49),135-lift*69]}
+
+ line(c,[shoulder,elbow,hand],grad(c,shoulder[0]-18,shoulder[1],hand[0]+18,hand[1],'#a45161',tone,'#4e2536'),32);line(c,[shoulder,elbow], '#b25f7255',4);ellipse(c,...hand,11,14,grad(c,hand[0]-7,hand[1]-8,hand[0]+9,hand[1]+14,'#efb28b','#b97b5d'));for(let finger=0;finger<3;finger++)line(c,[[hand[0]-5+finger*4,hand[1]+4],[hand[0]-5+finger*4,hand[1]+10]],'#a86e5866',.8)
  }
- face(c,0,-62,hero?1.04:.84,t,look,speak)
+ drawPortrait(c,portrait,0,-62,hero?1.04:.84,t,look,speak)
  c.restore()
 }
 function building(c,x,y,w,h,i,t){box(c,x,y,w,h,6,i%2?'#39556b':'#294755');for(let yy=y+18;yy<y+h-13;yy+=28)for(let xx=x+13;xx<x+w-12;xx+=25)box(c,xx,yy,12,16,2,(Math.floor(xx+yy+i)%3===0)?'#eec88c':'#87a7aa66')}
 function plant(c,x,y,s=1){c.save();c.translate(x,y);c.scale(s,s);box(c,-16,-38,32,38,5,'#b37c62');for(let i=0;i<5;i++){let a=(i-2)*.55;line(c,[[0,-36],[Math.sin(a)*28,-79+i%2*8]],'#a7b777',3);ellipse(c,Math.sin(a)*31,-81+i%2*8,11,22,'#567b5d',a)}c.restore()}
 function laptop(c,x,y,t){box(c,x-66,y-84,132,79,7,'#273447');box(c,x-60,y-78,120,67,4,'#162433');for(let i=0;i<6;i++)box(c,x-50+(i%2)*10,y-68+i*9,25+((i*17)%45),3,2,['#bbd89e','#7ab9b3','#d3ae73'][i%3]);box(c,x-80,y-5,160,8,3,'#b7c0c4')}
-function scene(c,w,h,t,idx){const baseW=1200,baseH=680;const scale=Math.max(w/baseW,h/baseH),ox=(w-baseW*scale)/2,oy=(h-baseH*scale)/2;c.save();c.translate(ox,oy);c.scale(scale,scale)
- const night=idx>=6,street=[1,5].includes(idx),office=[2,3,4].includes(idx)
- c.fillStyle=grad(c,0,0,0,680,...(street?idx===1?['#8fb9ca','#ead4a8','#98a8a5']:['#405577','#e3a16e','#6b777d']:night?['#17263d','#33495b','#263446']:['#d2c8b8','#b3c1ac','#697f78']));c.fillRect(0,0,1200,680)
- if(street){glow(c,940,95,160,idx===1?'#ffe3a9bb':'#ffd0a0aa');ellipse(c,940,95,39,39,'#fce4b6');for(let i=-1;i<13;i++){let x=i*119-(t*19%119);building(c,x,265-(i%3)*43,100,200+(i%3)*43,i,t)}box(c,0,463,1200,217,0,'#394b50');box(c,0,480,1200,8,0,'#d7c5a3');for(let i=-1;i<10;i++)box(c,i*160-(t*88%160),555,80,4,2,'#ddd5c4');for(let i=0;i<5;i++){let x=i*270-(t*32%270);line(c,[[x,459],[x,305]],'#293740',7);glow(c,x,306,54,'#ffeab066');ellipse(c,x,306,15,8,'#fff2cc')}
- actor(c,800+Math.sin(t*.6)*40,335,1.03,t,{mode:'walk',look:[.6,0],speak:true})
- }else{
- // interior architecture, window light, floor perspective and greenery
- box(c,650,35,470,300,18,'#526d7c');box(c,660,45,450,280,12,grad(c,0,45,0,335,night?'#14263f':'#b1ced4',night?'#415773':'#f9e6bf'))
- if(night){ellipse(c,1008,100,26,26,'#e5e8cf');for(let i=0;i<25;i++)ellipse(c,680+i*17,65+(i*47)%180,1.2,1.2,'#fff9')}
- else{glow(c,1023,103,100,'#fff0b5aa');ellipse(c,1023,103,23,23,'#fff1c5')}
- for(let i=0;i<7;i++)building(c,668+i*64,245-(i%3)*22,55,80+(i%3)*22,i,t)
- box(c,879,45,6,280,0,'#526d7c');box(c,660,190,450,6,0,'#526d7c');box(c,0,478,1200,202,0,night?'#273440':'#7a8a83');for(let i=-3;i<13;i++)line(c,[[600+i*48,478],[600+i*170,680]],'#ffffff15',1)
- plant(c,1110,490,1.6);plant(c,570,475,1.05)
- if(idx===0){box(c,660,385,440,128,21,'#879c8b');box(c,670,355,410,75,21,'#e5e6d7');box(c,686,367,155,48,16,'#faf4e1');actor(c,820,300,.98,t,{mode:'wave',speak:true,look:[0,.1]});box(c,890,483,105,25,4,'#675b51');box(c,910,452,30,29,6,'#f2d9b2')}
- else if(idx===2){actor(c,927,328,.72,t,{mode:'wave',tone:'#426d72',look:[-.5,0]});actor(c,700+Math.min(t,2)*35,314,1,t,{mode:t<1.9?'walk':'wave',speak:true,look:[.4,0]});box(c,960,445,150,12,4,'#c5af8f')}
- else if(idx===3||idx===7){box(c,740,360,165,170,23,'#344653');actor(c,825,305,1,t,{mode:'type',look:[0,.45],speak:true});box(c,645,430,400,20,5,'#bf9c7e');box(c,670,450,12,136,3,'#50636d');box(c,1005,450,12,136,3,'#50636d');laptop(c,825,432,t);box(c,955,400,34,30,6,'#e5cfaa');for(let i=0;i<3;i++){const a=(t*25+i*13)%48;path(c,p=>{p.moveTo(968+i*4,397-a);p.quadraticCurveTo(960+i*6,386-a,973+i*4,375-a)},null,'#ffffff50',3)}}
- else if(idx===4){actor(c,960,315,.83,t,{mode:'eat',tone:'#547379',look:[-.5,0]});actor(c,730,310,1,t,{mode:'eat',speak:true,look:[.35,.1]});box(c,555,431,510,23,9,'#bb9b79');ellipse(c,730,428,53,15,'#eff0dc');ellipse(c,730,424,27,7,'#b96949');ellipse(c,950,428,48,15,'#f3f0e1');box(c,803,397,27,32,4,'#d6a368')}
- else if(idx===6){box(c,640,368,440,135,30,'#677f79');box(c,639,415,48,105,19,'#82988b');box(c,1030,415,48,105,19,'#82988b');actor(c,830,309,.96,t,{mode:'read',look:[0,.5],speak:true});path(c,p=>{p.moveTo(790,394);p.lineTo(823,403);p.lineTo(865,392);p.lineTo(862,438);p.lineTo(825,449);p.lineTo(791,438);p.closePath()},'#f8ddae');line(c,[[825,403],[825,448]],'#a19480',2)}
- else {actor(c,840,325,1.15,t,{mode:'wave',look:[0,0],speak:true});glow(c,1010,435,105,'#e0c08e66');box(c,995,380,8,107,3,'#bca17c');path(c,p=>{p.moveTo(960,340);p.lineTo(1040,340);p.lineTo(1050,380);p.lineTo(950,380);p.closePath()},'#ead0a1')}
- }
+// One continuous interview setting. The character enters, walks a little,
+// then presents to the viewer with changing conversational hand gestures.
+function scene(c,w,h,t,idx,portrait){
+ const baseW=1200,baseH=680,sc=Math.max(w/baseW,h/baseH),ox=(w-baseW*sc)/2,oy=(h-baseH*sc)/2
+ c.save();c.translate(ox,oy);c.scale(sc,sc)
+ c.fillStyle=grad(c,0,0,1200,680,'#182634','#344c50','#162a37');c.fillRect(0,0,1200,680)
+ glow(c,835,188,420,'#adc99c33')
+ // Quiet contemporary office: glass wall, warm wood, realistic light separation.
+ box(c,575,38,550,367,18,'#182b35');box(c,587,50,526,343,11,grad(c,587,50,1113,393,'#536d7b','#adc9ce','#c1b8a4'))
+ glow(c,1030,100,95,'#fff3b577')
+ for(let i=0;i<9;i++)building(c,592+i*59,280-(i%4)*28,53,113+(i%4)*28,i,t)
+ box(c,758,50,5,343,0,'#425c64');box(c,936,50,5,343,0,'#425c64')
+ box(c,587,202,526,5,0,'#425c64')
+ for(let i=0;i<6;i++)line(c,[[600+i*92,53],[535+i*92,390]],'#ffffff10',2)
+ box(c,0,470,1200,210,0,grad(c,0,470,0,680,'#6c7068','#3b4c51'))
+ for(let i=-5;i<15;i++)line(c,[[600+i*38,470],[600+i*160,680]],'#c8c9ba24',1)
+ box(c,540,417,171,18,4,'#b5a38a');box(c,555,435,8,111,3,'#54635d');box(c,685,435,8,111,3,'#54635d');laptop(c,620,420,t)
+ box(c,1080,355,98,142,7,'#526159');plant(c,1128,354,1.2)
+ // actual entrance and subtle movement in the same office
+ const walk=t<3.0, entry=Math.min(1,t/3),x=780+75*entry+Math.sin(t*.42)*13
+ const y=320+Math.sin(t*.65)*1.5
+ actor(c,x,y,1.12,t,{mode:walk?'walk':'present',look:[Math.sin(t*.9)*.24,Math.sin(t*.66)*.12],speak:t<40.3,portrait,gesture:idx})
  c.restore()
 }
-export function AvatarCanvas({hero=false,sceneIndex=0,playing=true,timeRef,lookRef,className=''}){const root=useRef(null),refs=useRef({sceneIndex,playing});refs.current={sceneIndex,playing};useEffect(()=>{const canvas=root.current,ctx=canvas.getContext('2d');let frame,last=performance.now(),clock=0,smooth=[0,0],scale=1;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;function draw(now){const dt=Math.min((now-last)/1000,.06);last=now;const r=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);let ww=Math.max(1,Math.round(r.width*dpr)),hh=Math.max(1,Math.round(r.height*dpr));if(canvas.width!==ww||canvas.height!==hh){canvas.width=ww;canvas.height=hh}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,r.width,r.height);if(refs.current.playing&&!reduced)clock+=dt
- if(hero){const target=lookRef?.current||[0,0];smooth=smooth.map((x,i)=>x+(target[i]-x)*.14);const sc=Math.min(r.width/275,r.height/390);actor(ctx,r.width/2,r.height*.58,sc,clock,{hero:true,look:reduced?[0,0]:smooth});}else{const tt=timeRef?.current??clock;scene(ctx,r.width,r.height,tt,refs.current.sceneIndex)}frame=requestAnimationFrame(draw)}frame=requestAnimationFrame(draw);return()=>cancelAnimationFrame(frame)},[hero,lookRef,timeRef]);return <canvas ref={root} className={className} role="img" aria-label={hero?'Animated illustrated Sweta avatar, following your pointer':'Animated illustrated day in Sweta’s life'}/>}
+export function AvatarCanvas({hero=false,sceneIndex=0,playing=true,timeRef,lookRef,className=''}){const root=useRef(null),refs=useRef({sceneIndex,playing});refs.current={sceneIndex,playing};useEffect(()=>{const canvas=root.current,ctx=canvas.getContext('2d');let frame,last=performance.now(),clock=0,smooth=[0,0];const portrait=new Image();portrait.src='/sweta-portrait-avatar.webp';const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;function draw(now){const dt=Math.min((now-last)/1000,.06);last=now;const r=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);let ww=Math.max(1,Math.round(r.width*dpr)),hh=Math.max(1,Math.round(r.height*dpr));if(canvas.width!==ww||canvas.height!==hh){canvas.width=ww;canvas.height=hh}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,r.width,r.height);if(refs.current.playing&&!reduced)clock+=dt
+ if(hero){const target=lookRef?.current||[0,0];smooth=smooth.map((x,i)=>x+(target[i]-x)*.14);const sc=Math.min(r.width/275,r.height/390);actor(ctx,r.width/2,r.height*.58,sc,clock,{hero:true,look:reduced?[0,0]:smooth,portrait});}else{const tt=timeRef?.current??clock;scene(ctx,r.width,r.height,tt,refs.current.sceneIndex,portrait)}frame=requestAnimationFrame(draw)}frame=requestAnimationFrame(draw);return()=>cancelAnimationFrame(frame)},[hero,lookRef,timeRef]);return <canvas ref={root} className={className} role="img" aria-label={hero?'Animated illustrated Sweta avatar, following your pointer':'Silent animated professional introduction by Sweta'}/>}
