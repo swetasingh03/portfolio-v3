@@ -9,7 +9,7 @@ export function ProjectDeck({ projects }) {
 
   useEffect(() => {
     const cards = [...root.current.children]
-    const mode = matchMedia('(min-width: 900px) and (min-height: 810px) and (prefers-reduced-motion: no-preference)')
+    const mode = matchMedia('(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)')
     let frame = 0
     const update = () => {
       frame = 0
