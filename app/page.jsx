@@ -1,4 +1,4 @@
-import { StackStory } from './StackStory'
+import { GalaxyStory } from './GalaxyStory'
 import { ProjectDeck } from './ProjectDeck'
 import { ContactForm } from './ContactForm'
 import { email, featured, github, jobs, layers, linkedin, more } from './content'
@@ -18,7 +18,7 @@ export default function Portfolio() {
         </nav>
       </header>
       <main id="top">
-        <StackStory layers={layers} />
+        <GalaxyStory layers={layers} />
 
         <section id="work" className="work">
           <div className="wrap work-head">
@@ -63,10 +63,6 @@ export default function Portfolio() {
             <div>
               <h2>Tell me what you’re building</h2>
               <p>I’m available for freelance and contract work. A few lines about the project and your timeline is plenty to start.</p>
-              <div className="contact-person">
-                <img src="/sweta-singh.jpg" width="1000" height="1491" alt="Sweta Singh" loading="lazy" />
-                <p>Your message comes straight to my inbox.</p>
-              </div>
               <a className="contact-mail" href={`mailto:${email}`}>{email}</a>
             </div>
             <ContactForm />
