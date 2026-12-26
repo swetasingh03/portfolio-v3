@@ -14,13 +14,6 @@ export function Services(){
 }
 export function More(){
 return <>
-<section id="about" className="skills"><article><span className="tag">About me · Noida, India</span><h2>I’m Sweta Singh<i>.</i></h2>
-<p>I’m a full-stack developer with 5+ years of experience across company and freelance projects. I work directly with founders, agencies and product teams.</p>
-<p>I like projects where the interface and backend need to work closely together. A property map needs current listings. A paid quiz needs to check the transaction before admitting a participant. Those details shape how I design the application.</p>
-<a href="https://www.linkedin.com/in/sweta-singh-0b91781bb/">LinkedIn ↗</a>　<a href="https://github.com/swetasingh03">GitHub ↗</a></article>
-<article><span className="tag">Professional experience</span>
-<h3>Isynbus Technologies</h3><b>MERN Stack Developer · From July 2024</b><p>React and Next.js applications, payment webhooks, third-party services and data workflows with Prisma and Sequelize.</p>
-<h3>Virtuzo Infosystems</h3><b>Software Development Engineer · 2022–2024</b><p>Search-friendly Next.js websites, page performance, REST APIs and MySQL stored procedures.</p></article></section>
 <section id="faq" className="skills"><h2>Common questions<i>.</i></h2><article>{[
 ['Can you take over an existing app?','Yes. Share the stack and the issue you want fixed. I’ll start by reviewing the affected flow and identifying dependencies.'],
 ['How do you estimate a project?','I look at the screens, business rules, integrations and deadline. For a larger build, we can split the estimate into milestones.'],
