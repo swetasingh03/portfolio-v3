@@ -30,15 +30,15 @@ export function GalaxyStory({ children }) {
     <section className="story" ref={root}>
       <div className="story-stage" aria-hidden="true">
         <div className="flood" />
-        <div className="story-still"><img src="/sweta-portrait.webp" width="848" height="1080" alt="Sweta Singh, freelance MERN stack and Next.js developer in India" fetchPriority="high" /></div>
+        <div className="story-still"><img src="/sweta-portrait.webp" width="848" height="1080" alt="Sweta Singh, freelance software developer in India" fetchPriority="high" /></div>
         <canvas ref={canvas} />
       </div>
       <div className="story-text">
         <div className="wrap panel hero light">
           <div>
             <p className="hello">Hello, I’m</p>
-            <h1>Sweta Singh <span className="hero-role spectrum">Freelance MERN stack developer</span></h1>
-            <p className="hero-line">I build web apps with React, Next.js and Node.js. 4.5+ years of experience, based in India.</p>
+            <h1>Sweta Singh <span className="hero-role spectrum">Freelance software developer</span></h1>
+            <p className="hero-line">I build web apps, mobile apps, SaaS products and CRM software. 4.5+ years of experience, based in India.</p>
             <div className="actions">
               <a className="button" href="#contact">Hire me</a>
               <a className="button quiet" href="#work">See my work</a>
@@ -49,7 +49,7 @@ export function GalaxyStory({ children }) {
         <div className="wrap panel about light" id="about">
           <div>
             <h2>I turn <span className="spectrum">messy requirements</span> into products <span className="spectrum">people can use.</span></h2>
-            <p>I’m a freelance full-stack developer, and I work with clients from the first conversation about what they need to the release. <span className="long">I care about code the next developer can follow, and about the person on the other side of the screen.</span></p>
+            <p>I’m a freelance software developer, and I work with clients from the first conversation about what they need to the release. <span className="long">I care about code the next developer can follow, and about the person on the other side of the screen.</span></p>
             <dl>
               {[['12', 'products worked on'], ['25+', 'technical interviews joined'], ['4', 'junior developers mentored']].map(([n, l]) => (
                 <div key={l}><dt>{l}</dt><dd>{n}</dd></div>

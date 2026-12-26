@@ -1,17 +1,18 @@
 export const email = 'swetasingh03052000@gmail.com'
+export const phone = '+91 93196 14264'
 export const linkedin = 'https://www.linkedin.com/in/sweta-singh-0b91781bb'
 export const github = 'https://github.com/swetasingh03'
 
 export const featured = [
   {
-    name: 'Besein Sports', kind: 'AI-powered football talent platform', url: 'https://www.beseinsports.com/', tone: 'night',
+    name: 'Besein Sports', kind: 'AI-powered SaaS platform for football talent', url: 'https://www.beseinsports.com/', tone: 'night',
     image: '/project-media/besein-phones.webp', w: 850, h: 675, cut: true, alt: 'Besein Sports mobile app on two phones',
     text: 'A talent management platform where players, scouts and clubs each get their own role and dashboard.',
     points: ['AI performance insights with Python-based processing', 'Match video uploads and storage on AWS S3', 'Stripe subscriptions, billing cycles and payouts', 'Secure login and sessions with JWT'],
     tools: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'MySQL', 'JWT', 'AWS S3', 'Stripe', 'Python']
   },
   {
-    name: 'Zien', kind: 'Real estate web application', url: 'https://zien.ai/', tone: 'mist',
+    name: 'Zien', kind: 'Real estate platform with lead CRM', url: 'https://zien.ai/', tone: 'mist',
     image: '/project-media/zien-dashboard.jpg', w: 850, h: 377, alt: 'Zien dashboard showing lead velocity and active leads',
     text: 'Property search with live listings, and a dashboard where agents follow their leads.',
     points: ['Real-time listings and sync through the MLS API', 'Agent dashboard with analytics, lead tracking and reports', 'Faster loading with pagination and lazy loading'],
@@ -41,13 +42,13 @@ export const featured = [
 ]
 
 export const more = [
-  { name: 'Sherpa Sports', text: 'Sports management platform for scouting, recruiting and contracts', url: 'https://sherpasports.ai/' },
+  { name: 'Sherpa Sports', text: 'Sports SaaS platform for scouting, recruiting and contracts', url: 'https://sherpasports.ai/' },
   { name: 'Fast Printer', text: 'E-commerce print shop for banners, books and posters', url: 'https://fastprinter.codesmile.in/products/?id=prod_1788256807425' },
   { name: 'JustHung', text: 'Virtual exhibitions where visitors explore and buy art', url: 'https://justhung.com/timecapsule/bluerain/' },
-  { name: 'World2Door', text: 'Cross-border commerce and freight for retailers', url: 'https://www.world2door.com/' },
+  { name: 'World2Door', text: 'SaaS platform for cross-border commerce and freight', url: 'https://www.world2door.com/' },
   { name: 'Strategic Softflow', text: 'E-commerce storefront and product catalogue', url: 'https://strategicsoftflow.com/' },
   { name: 'Viddhyaa', text: 'E-learning platform for tutoring, students and teachers', url: 'https://viddhyaa.codesmile.in/' },
-  { name: 'Bunchy', text: 'A community app built around shared hobbies', url: 'https://bunchy.io/login' }
+  { name: 'Bunchy', text: 'Community app built around shared hobbies', url: 'https://bunchy.io/login' }
 ]
 
 export const jobs = [

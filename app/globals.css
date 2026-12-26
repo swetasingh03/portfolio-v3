@@ -135,6 +135,7 @@ dt { line-height: 1.35; }
 .contact { color: var(--paper); padding-block: clamp(5rem, 11vw, 9rem); }
 .contact-grid { display: grid; gap: 3rem; }
 .contact-grid > div > p { margin: 1.4rem 0; max-width: 28rem; font-size: 1.15rem; }
+address { display: grid; justify-items: start; gap: 0.7rem; font-style: normal; font-size: 1.15rem; }
 .contact-mail { font-weight: 600; color: var(--amber); overflow-wrap: anywhere; }
 form { display: grid; gap: 1.2rem; align-content: start; }
 label { display: grid; gap: 0.45rem; font-weight: 560; }

@@ -3,7 +3,7 @@ import { ProjectDeck } from './ProjectDeck'
 import { ContactForm } from './ContactForm'
 import { Skill, skillGroups } from './skills'
 import { services } from './services'
-import { email, featured, github, jobs, linkedin, more } from './content'
+import { email, featured, github, jobs, linkedin, more, phone } from './content'
 
 export default function Portfolio() {
   return (
@@ -25,7 +25,7 @@ export default function Portfolio() {
           <div className="panel skills-intro" id="skills">
             <div>
               <h2>Technical skills</h2>
-              <p>MERN stack, Next.js, databases and payments</p>
+              <p>Frontend, backend, databases and cloud</p>
             </div>
           </div>
           <div className="wrap panel skills-grid">
@@ -42,8 +42,8 @@ export default function Portfolio() {
         <section id="services" className="services">
           <div className="wrap">
             <div className="work-head">
-              <h2>Web development <span className="spectrum">you can hire me for</span></h2>
-              <p>I take on freelance and contract projects for startups, agencies and businesses, as one developer for the frontend, backend and database.</p>
+              <h2>Software and apps <span className="spectrum">I can build for you</span></h2>
+              <p>I take on freelance and contract projects for startups, agencies and businesses. I handle the whole product and choose the technology that suits it.</p>
             </div>
             <dl className="service-list">
               {services.map((s) => (
@@ -55,12 +55,12 @@ export default function Portfolio() {
 
         <section id="work" className="work">
           <div className="wrap work-head">
-            <h2>React and Next.js projects <span className="spectrum">I’ve helped build</span></h2>
-            <p>Twelve web applications across sports, real estate, e-commerce, education and data dashboards. Five in detail, seven more below.</p>
+            <h2>SaaS, CRM and web app projects <span className="spectrum">I’ve helped build</span></h2>
+            <p>Twelve products across sports, real estate, e-commerce, education and data dashboards. Five in detail, seven more below.</p>
           </div>
           <ProjectDeck projects={featured} />
           <div className="wrap more">
-            <h3>More web development projects</h3>
+            <h3>More software projects</h3>
             <ul>
               {more.map((p) => (
                 <li key={p.name}>
@@ -77,7 +77,7 @@ export default function Portfolio() {
 
         <section id="experience" className="experience">
           <div className="wrap">
-            <h2>Full-stack developer experience</h2>
+            <h2>Software development experience</h2>
             {jobs.map((j) => (
               <article key={j.when} className="job">
                 <div>
@@ -94,16 +94,19 @@ export default function Portfolio() {
         <section id="contact" className="contact">
           <div className="wrap contact-grid">
             <div>
-              <h2>Hire a freelance full-stack developer</h2>
-              <p>I’m available for freelance and contract web development, working remotely from India. A few lines about the project and your timeline is plenty to start.</p>
-              <a className="contact-mail" href={`mailto:${email}`}>{email}</a>
+              <h2>Hire a freelance software developer</h2>
+              <p>I’m available for freelance and contract work on web apps, mobile apps, SaaS and CRM, working remotely from India. A few lines about the project and your timeline is plenty to start.</p>
+              <address>
+                <a className="contact-mail" href={`tel:${phone.replaceAll(' ', '')}`}>{phone}</a>
+                <a className="contact-mail" href={`mailto:${email}`}>{email}</a>
+              </address>
             </div>
             <ContactForm />
           </div>
         </section>
       </main>
       <footer className="wrap foot">
-        <span>Sweta Singh, freelance full-stack developer in Noida, India</span>
+        <span>Sweta Singh, freelance software developer in Noida, India</span>
         <span>
           <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           <a href={github} target="_blank" rel="noreferrer">GitHub</a>
