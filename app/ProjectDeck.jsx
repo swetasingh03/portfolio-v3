@@ -1,5 +1,7 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import { Orbit } from './Orbit'
+import { Skill } from './skills'
 
 // Cards pile up as you scroll: each one tips back as the next arrives.
 export function ProjectDeck({ projects }) {
@@ -7,7 +9,7 @@ export function ProjectDeck({ projects }) {
 
   useEffect(() => {
     const cards = [...root.current.children]
-    const mode = matchMedia('(min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)')
+    const mode = matchMedia('(min-width: 900px) and (min-height: 740px) and (prefers-reduced-motion: no-preference)')
     let frame = 0
     const update = () => {
       frame = 0
@@ -43,11 +45,16 @@ export function ProjectDeck({ projects }) {
               <p className="card-kind">{p.kind}</p>
               <p>{p.text}</p>
               <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
-              {p.tools && <p className="card-tools">Built with {p.tools.join(', ')}</p>}
+              <div className="card-tools">{p.tools.map((t) => <Skill key={t} name={t} />)}</div>
               <a className="button" href={p.url} target="_blank" rel="noreferrer">Visit {p.name}</a>
             </div>
             <div className="card-media">
-              <img src={p.image} alt={p.alt} width={p.w} height={p.h} loading="lazy" />
+              <div className="planet">
+                <i className="planet-disc" />
+                <Orbit />
+                <img className={p.cut ? 'cut' : undefined} src={p.image} alt={p.alt} width={p.w} height={p.h} loading="lazy" />
+                <Orbit front />
+              </div>
             </div>
           </article>
         </div>

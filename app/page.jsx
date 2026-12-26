@@ -1,7 +1,8 @@
 import { GalaxyStory } from './GalaxyStory'
 import { ProjectDeck } from './ProjectDeck'
 import { ContactForm } from './ContactForm'
-import { email, featured, github, jobs, layers, linkedin, more } from './content'
+import { Skill, skillGroups } from './skills'
+import { email, featured, github, jobs, linkedin, more } from './content'
 
 export default function Portfolio() {
   return (
@@ -18,12 +19,28 @@ export default function Portfolio() {
         </nav>
       </header>
       <main id="top">
-        <GalaxyStory layers={layers} />
+        <GalaxyStory>
+          <div className="panel skills-intro" id="skills">
+            <div>
+              <h2>Technical skills</h2>
+              <p>Everything I build with</p>
+            </div>
+          </div>
+          <div className="wrap panel skills-grid">
+            {skillGroups.map((g) => (
+              <section className="skill-group" key={g.name}>
+                <div className="glyph" aria-hidden="true" />
+                <h3>{g.name}</h3>
+                <ul>{g.items.map((n) => <li key={n}><Skill name={n} /></li>)}</ul>
+              </section>
+            ))}
+          </div>
+        </GalaxyStory>
 
         <section id="work" className="work">
           <div className="wrap work-head">
-            <h2>Products I’ve helped build</h2>
-            <p>Ten products across sports, property, commerce and education. Four in detail, six more below.</p>
+            <h2>Products <span className="spectrum">I’ve helped build</span></h2>
+            <p>Ten products across sports, property, commerce and education. Three in detail, seven more below.</p>
           </div>
           <ProjectDeck projects={featured} />
           <div className="wrap more">
@@ -46,7 +63,7 @@ export default function Portfolio() {
           <div className="wrap">
             <h2>Experience</h2>
             {jobs.map((j) => (
-              <article key={j.company} className="job">
+              <article key={j.when} className="job">
                 <div>
                   <h3>{j.role}</h3>
                   <p className="job-company">{j.company}</p>

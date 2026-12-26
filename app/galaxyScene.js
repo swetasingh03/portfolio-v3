@@ -1,7 +1,8 @@
 import * as THREE from 'three'
 
-// Scroll stops: 0 hero, 1 about, then interface, application, data, integrations.
-const STOPS = 6
+// Scroll stops: 0 hero, 1 about, 2 every skill in orbit, 3 skills sorted into groups.
+const STOPS = 4
+const LAST = STOPS - 1
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const ease = (v) => v * v * (3 - 2 * v)
 const lerp = (a, b, k) => a + (b - a) * k
@@ -83,13 +84,34 @@ function links() {
   const x = (R + t * Math.cos(b)) * Math.cos(a) * 1.18, y = (R + t * Math.cos(b)) * Math.sin(a) * 0.86, z = t * Math.sin(b)
   return k === 1 ? [x, z, y] : [x + (k - 1) * 1.62, y, z]
 }
-const SHAPES = [galaxy, orbits, browser, network, database, links]
+const PUFFS = [[-1.25, -0.35, 0.85], [-0.1, 0.45, 1.2], [1.3, -0.2, 0.98]]
+function cloud() {
+  const z = (rnd() - 0.5) * 0.5
+  if (rnd() < 0.24) return onLine(-1.35, -1.18, 1.45, -1.18, z)
+  for (;;) {
+    const c = PUFFS[Math.floor(rnd() * 3)]
+    const a = rnd() * TAU
+    const x = c[0] + Math.cos(a) * c[2], y = c[1] + Math.sin(a) * c[2]
+    if (y > -1.19 && PUFFS.every((q) => q === c || Math.hypot(x - q[0], y - q[1]) > q[2])) return [x + gauss() * 0.03, y + gauss() * 0.03, z]
+  }
+}
+function tick() {
+  const z = (rnd() - 0.5) * 0.4
+  if (rnd() < 0.6) {
+    const a = rnd() * TAU
+    return [Math.cos(a) * 1.9 + gauss() * 0.04, Math.sin(a) * 1.9 + gauss() * 0.04, z]
+  }
+  return rnd() < 0.34 ? onLine(-0.9, 0, -0.25, -0.7, z, 0.07) : onLine(-0.25, -0.7, 0.95, 0.75, z, 0.07)
+}
+// One glyph per skill group, in the order of skillGroups.
+const GLYPHS = [browser, network, database, links, cloud, tick]
+const SHAPES = [galaxy, orbits, galaxy, (n) => GLYPHS[n % GLYPHS.length]()]
 
 const vertexShader = /* glsl */ `
-  attribute vec3 s1; attribute vec3 s2; attribute vec3 s3; attribute vec3 s4; attribute vec3 s5;
+  attribute vec3 s1; attribute vec3 s2; attribute vec3 s3; attribute float slot;
   attribute vec4 seed;
   uniform float uAt, uTime, uSize, uIntro, uDark, uStill, uTextEdge;
-  uniform vec3 uCentre[6]; uniform vec3 uTurn[6]; uniform float uScale[6];
+  uniform vec3 uCentre[4]; uniform vec3 uTurn[4]; uniform float uScale[4]; uniform vec3 uSlot[6];
   uniform vec3 uMouse; uniform float uMouseOn; uniform vec4 uFace;
   varying float vMix; varying float vAlpha; varying float vAngle; varying float vStretch;
 
@@ -99,24 +121,29 @@ const vertexShader = /* glsl */ `
     c = cos(r.z); s = sin(r.z); return vec3(p.x * c - p.y * s, p.x * s + p.y * c, p.z);
   }
   vec3 raw(int i) {
-    if (i == 0) return position; if (i == 1) return s1; if (i == 2) return s2;
-    if (i == 3) return s3; if (i == 4) return s4; return s5;
+    if (i == 0) return position; if (i == 1) return s1; if (i == 2) return s2; return s3;
   }
   vec3 place(int i, float t) {
     vec3 p = raw(i), r = uTurn[i];
+    if (i == 3) {
+      vec3 g = uSlot[int(slot + 0.5)];
+      r.y += sin(t * 0.5 + slot * 1.3) * 0.45;
+      return turn(p, r) * g.z + vec3(g.xy, 0.0);
+    }
     // the inner galaxy turns faster than its rim
-    if (i == 0) r.y += t * 0.34 / (0.75 + length(p.xz) * 0.42);
+    if (i != 1) r.y += t * 0.34 / (0.75 + length(p.xz) * 0.42);
     if (i == 1) r.y += t * (0.10 + seed.x * 0.10);
     return turn(p, r) * uScale[i] + uCentre[i];
   }
   vec3 at(float t) {
-    float a = clamp(uAt, 0.0, 4.9999);
+    float a = clamp(uAt, 0.0, 2.9999);
     int i = int(floor(a));
     float k = smoothstep(seed.y * 0.45, 0.55 + seed.y * 0.45, fract(a));
     vec3 p = mix(place(i, t), place(i + 1, t), k);
     // travel in a swirl instead of a straight line
     float mid = sin(k * 3.14159);
     float w = seed.z * 6.2832 + t * 0.4;
+    if (i == 2) mid *= 0.35;
     return p + vec3(cos(w), sin(w * 1.3), sin(w)) * mid * (0.5 + seed.x * 1.5);
   }
   void main() {
@@ -124,11 +151,12 @@ const vertexShader = /* glsl */ `
     vec3 far = vec3((seed.x - 0.5) * 22.0, (fract(seed.y + uTime * 0.004 * (0.4 + seed.z)) - 0.5) * 11.0, -1.0 - seed.z * 4.0);
     vec3 p = mix(at(uTime), far, star);
     vec3 q = mix(at(uTime + 0.08), far + vec3(0.05, 0.03, 0.0), star);
-    p.xy += vec2(sin(uTime * 0.7 + seed.x * 40.0), cos(uTime * 0.6 + seed.y * 40.0)) * 0.03;
+    float sorted = smoothstep(2.3, 2.95, uAt) * (1.0 - star);
+    p.xy += vec2(sin(uTime * 0.7 + seed.x * 40.0), cos(uTime * 0.6 + seed.y * 40.0)) * 0.03 * (1.0 - sorted * 0.85);
 
     // the pointer opens a hollow and pulls particles around it
     vec2 d = p.xy - uMouse.xy; float l = length(d) + 0.001;
-    float f = uMouseOn * mix(1.0, 0.4, uDark) * exp(-l * l * 0.9);
+    float f = uMouseOn * mix(1.0, 0.12, smoothstep(2.2, 2.9, uAt)) * exp(-l * l * 0.9);
     p.xy += (d / l) * f * 0.75 + vec2(-d.y, d.x) / l * f * 0.42;
 
     p *= mix(0.05 + seed.x * 0.4, 1.0, uIntro);
@@ -141,17 +169,19 @@ const vertexShader = /* glsl */ `
     vAngle = atan(dir.y, dir.x + 1e-5);
     vStretch = mix(0.42, 1.0, max(uDark * 0.8, star));
     float big = 0.55 + pow(seed.z, 3.0) * 1.25;
-    gl_PointSize = uSize * big * (12.0 / -mv.z) * (1.0 - star * 0.35) * uIntro;
-    vMix = clamp(0.5 + (p.x - mix(mix(uCentre[0].x, uCentre[1].x, clamp(uAt, 0.0, 1.0)), uCentre[5].x, smoothstep(1.2, 1.7, uAt))) * 0.17 + (seed.x - 0.5) * 0.45, 0.0, 1.0);
+    gl_PointSize = uSize * big * (12.0 / -mv.z) * (1.0 - star * 0.35) * mix(1.0, 0.52, sorted) * uIntro;
+    vMix = clamp(0.5 + (p.x - mix(mix(uCentre[0].x, uCentre[1].x, clamp(uAt, 0.0, 1.0)), 0.0, smoothstep(1.2, 1.7, uAt))) * mix(0.17, 0.11, uDark) + (seed.x - 0.5) * 0.45, 0.0, 1.0);
+    vMix = mix(vMix, clamp(0.5 + s3.x * 0.24 + (seed.x - 0.5) * 0.3, 0.0, 1.0), sorted);
     // stay faint behind the text
     float sx = gl_Position.x / gl_Position.w;
     float clear = mix(1.0, 0.07, smoothstep(0.16, -0.1, sx - uTextEdge) * step(-1.5, uTextEdge));
+    clear = mix(clear, 1.0, smoothstep(1.3, 1.7, uAt));
     float overAbout = smoothstep(0.5, 1.0, uAt) * (1.0 - smoothstep(1.2, 1.6, uAt)) * step(-1.5, uTextEdge);
     clear = mix(clear, mix(1.0, 0.06, smoothstep(-0.2, -0.02, sx)), overAbout);
     // never drift in front of the face or neck
     float face = length((p.xy - uFace.xy) / uFace.zw);
     clear *= mix(1.0, smoothstep(0.95, 1.25, face), step(-0.4, p.z));
-    vAlpha = (0.45 + seed.x * 0.55) * mix(1.0, 0.5, uDark) * clear * mix(1.0, 0.55, star) * uIntro;
+    vAlpha = (0.45 + seed.x * 0.55) * mix(1.0, mix(0.42, 0.95, sorted), uDark) * clear * mix(1.0, 0.55, star) * uIntro;
   }
 `
 const fragmentShader = /* glsl */ `
@@ -198,17 +228,18 @@ export async function startGalaxy(canvas, root, cancelled) {
   const geometry = new THREE.BufferGeometry()
   SHAPES.forEach((shape, i) => {
     const a = new Float32Array(count * 3)
-    for (let n = 0; n < count; n++) a.set(shape(), n * 3)
+    for (let n = 0; n < count; n++) a.set(shape(n), n * 3)
     geometry.setAttribute(i ? `s${i}` : 'position', new THREE.BufferAttribute(a, 3))
   })
+  geometry.setAttribute('slot', new THREE.BufferAttribute(Float32Array.from({ length: count }, (_, n) => n % GLYPHS.length), 1))
   const seeds = new Float32Array(count * 4)
   for (let n = 0; n < seeds.length; n++) seeds[n] = rnd()
   geometry.setAttribute('seed', new THREE.BufferAttribute(seeds, 4))
-  const v3s = () => Array.from({ length: STOPS }, () => new THREE.Vector3())
+  const v3s = (length = STOPS) => Array.from({ length }, () => new THREE.Vector3())
   const u = {
     uAt: { value: 0 }, uTime: { value: 0 }, uSize: { value: 10 }, uIntro: { value: 0 }, uDark: { value: 0 }, uTextEdge: { value: -2 },
     uCentre: { value: v3s() }, uTurn: { value: v3s() }, uScale: { value: new Array(STOPS).fill(1) },
-    uMouse: { value: new THREE.Vector3() }, uMouseOn: { value: 0 }, uFace: { value: new THREE.Vector4(0, 0, 1, 1) }
+    uMouse: { value: new THREE.Vector3() }, uSlot: { value: v3s(GLYPHS.length) }, uMouseOn: { value: 0 }, uFace: { value: new THREE.Vector4(0, 0, 1, 1) }
   }
   const dust = new THREE.ShaderMaterial({
     uniforms: u, vertexShader, fragmentShader, transparent: true, depthWrite: false,
@@ -245,7 +276,16 @@ export async function startGalaxy(canvas, root, cancelled) {
   scene.add(portrait)
 
   const flood = root.querySelector('.flood')
-  const panels = [...root.querySelectorAll('.panel')]
+  const panels = [...root.querySelectorAll('.panel')].slice(0, 3)
+  const glyphs = [...root.querySelectorAll('.glyph')]
+  const chips = [...root.querySelectorAll('.skills-grid li')].map((slot) => ({ slot, el: slot.firstElementChild, label: slot.querySelector('b'), width: slot.firstElementChild.offsetWidth }))
+  // Deal the skills over three rings, mixing the groups so every ring is varied
+  const RING = [8, 12, chips.length - 20]
+  chips.forEach((c, n) => {
+    const k = (n * 13) % chips.length // 13 is prime, so each place is used once
+    c.ring = k < RING[0] ? 0 : k < RING[0] + RING[1] ? 1 : 2
+    c.angle = ((k - [0, RING[0], RING[0] + RING[1]][c.ring]) / RING[c.ring]) * TAU + c.ring * 0.35
+  })
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const pointer = { x: 0, y: 0, on: 0 }
   const look = { x: 0, y: 0 }
@@ -271,10 +311,36 @@ export async function startGalaxy(canvas, root, cancelled) {
     draw(0)
   }
 
+  function moveChips(t, wide, rx, ry) {
+    const show = clamp((at - 1.5) / 0.42)
+    root.style.setProperty('--sorted', ease(clamp((at - 2.55) / 0.35)).toFixed(3))
+    if (at >= LAST - 0.002) {
+      if (!chips.settled) chips.forEach(({ el, label }) => ((el.style.transform = el.style.opacity = label.style.opacity = '')))
+      chips.settled = true
+      return
+    }
+    chips.settled = false
+    const rects = chips.map(({ slot }) => slot.getBoundingClientRect())
+    chips.forEach(({ el, label, ring, angle }, n) => {
+      const a = angle + t * 0.09
+      const f = [0.52, 0.76, 1][ring] * (0.25 + 0.75 * ease(show))
+      const front = Math.sin(a) // 1 nearest, -1 farthest
+      const home = rects[n]
+      const k = ease(clamp((at - 2.12 - (n % 9) * 0.018) / 0.62))
+      const size = wide ? 1.02 + front * 0.2 : 1 + front * 0.16
+      // names appear on the near side of the orbit; centred on icon and name, phones show the icon alone
+      const x = w / 2 + Math.cos(a) * rx * f - home.left - (wide ? chips[n].width / 2 : 15)
+      const y = h / 2 + front * ry * f - home.top - home.height / 2
+      el.style.transform = `translate3d(${(x * (1 - k)).toFixed(1)}px, ${(y * (1 - k)).toFixed(1)}px, 0) scale(${lerp(size, 1, k).toFixed(3)})`
+      el.style.opacity = (ease(show) * lerp(0.82 + front * 0.18, 1, k)).toFixed(3)
+      label.style.opacity = wide ? lerp(clamp((front - 0.02) * 4), 1, k).toFixed(3) : k.toFixed(3)
+    })
+  }
+
   function draw(dt) {
     const wide = w >= 900
     const W = viewH * (w / h)
-    const target = clamp(-root.getBoundingClientRect().top / h, 0, 5)
+    const target = clamp(-root.getBoundingClientRect().top / h, 0, LAST)
     at = at === null || reduced.matches ? target : at + (target - at) * (1 - Math.exp(-dt * 6))
     const settle = 1 - Math.exp(-dt * 5)
     look.x += (pointer.x - look.x) * settle
@@ -304,24 +370,24 @@ export async function startGalaxy(canvas, root, cancelled) {
     const c = u.uCentre.value
     const r = u.uTurn.value
     const s = u.uScale.value
-    const skillX = wide ? W * 0.23 : 0
-    const skillY = wide ? -0.1 : 1.35
-    const skillS = wide ? Math.min(1.12, W / 11.5) : 0.5
     c[0].set(wide ? W * 0.235 : 0, wide ? -0.95 : 3.08 - 2.0 * short, 0)
     r[0].set(0.34 + look.y * 0.06, look.x * 0.08, -0.2)
     s[0] = wide ? Math.min(1, W / 11.5) : 0.58 * short
     c[1].set(wide ? -W * 0.26 : 0, wide ? -0.45 : 3.08 - 1.46 * short, 0)
     r[1].set(0.42 + look.y * 0.08, 0, 0.2)
     s[1] = wide ? 0.95 * Math.min(1, W / 11) : 0.5 * short
-    const sway = Math.sin(t * 0.4) * 0.22 + look.x * 0.25
-    for (let i = 2; i < STOPS; i++) {
-      c[i].set(skillX, skillY, 0)
-      s[i] = skillS
-    }
-    r[2].set(0.08 + look.y * 0.12, -0.42 + sway, 0)
-    r[3].set(look.y * 0.15, t * 0.22, 0.08)
-    r[4].set(0.38 + look.y * 0.12, t * 0.25, 0)
-    r[5].set(0.35 + look.y * 0.15, -0.3 + sway * 1.6, 0.28)
+    // Skill galaxy: the disc is tilted so it matches the ellipses the icons travel on
+    const rx = wide ? Math.min(w * 0.43, 700) : w * 0.42
+    const ry = wide ? Math.min(h * 0.37, rx * 0.56) : Math.min(h * 0.33, rx * 1.9)
+    c[2].set(0, 0, -0.6)
+    r[2].set(Math.asin(clamp(ry / rx, 0, 0.96)) + look.y * 0.05, 0, 0)
+    s[2] = (((rx / w) * W) / 5.9) * (wide ? 1 : 1.3)
+    r[3].set(0.4 + look.y * 0.1, look.x * 0.2, 0)
+    glyphs.forEach((g, i) => {
+      const b = g.getBoundingClientRect()
+      u.uSlot.value[i].set(((b.left + b.width / 2) / w - 0.5) * W, (0.5 - (b.top + b.height / 2) / h) * viewH, ((b.height / h) * viewH) / 4.2)
+    })
+    moveChips(t, wide, rx, ry)
     u.uAt.value = at
     u.uTime.value = t
     u.uIntro.value = inn
@@ -335,7 +401,7 @@ export async function startGalaxy(canvas, root, cancelled) {
     const grow = full * ease(clamp((at - 1.2) / 0.55)) ** 1.6
     flood.style.transform = `translate(${((x / W) * w).toFixed(1)}px, ${((-y / viewH) * h).toFixed(1)}px) scale(${(grow / (Math.max(innerWidth, innerHeight) * 1.4)).toFixed(4)})`
     panels.forEach((p, i) => {
-      p.style.opacity = i === 5 && at > 4.9 ? 1 : clamp(1 - (Math.abs(at - i) - 0.2) * 3.4).toFixed(3)
+      p.style.opacity = clamp(1 - (Math.abs(at - i) - 0.2) * 3.4).toFixed(3)
     })
     const tone = at < 1.3 && visible ? 'light' : 'dark'
     if (document.documentElement.dataset.story !== tone) document.documentElement.dataset.story = tone
@@ -385,6 +451,8 @@ export async function startGalaxy(canvas, root, cancelled) {
     document.documentElement.removeEventListener('pointerleave', leave)
     delete document.documentElement.dataset.story
     root.classList.remove('live')
+    root.style.removeProperty('--sorted')
+    chips.forEach(({ el, label }) => ((el.style.transform = el.style.opacity = label.style.opacity = '')))
     ;[geometry, dust, discGeo, discMat, photoGeo, photoMat, photo, renderer].forEach((d) => d.dispose())
   }
 }
